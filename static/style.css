@@ -1248,4 +1248,48 @@ body,
     min-width: 0;
     font-size: 8.5pt;
   }
+
+  /* Page 4 bill: exact Word column widths + word wrap, auto row height */
+  .print-body .print-sheet.landscape .bill {
+    table-layout: fixed;
+  }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(1) { width: 8.05%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(2) { width: 9.10%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(3) { width: 8.05%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(4) { width: 9.10%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(5) { width: 11.63%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(6) { width: 8.22%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(7) { width: 4.72%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(8) { width: 7.09%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(9) { width: 6.39%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(10) { width: 3.04%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(11) { width: 3.04%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(12) { width: 3.73%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(13) { width: 5.38%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(14) { width: 7.01%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(15) { width: 7.32%; }
+  .print-body .print-sheet.landscape .bill colgroup col:nth-child(16) { width: 4.91%; }
+
+  .print-body .print-sheet.landscape .bill th,
+  .print-body .print-sheet.landscape .bill td {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+    height: auto !important;
+    line-height: 1.25;
+    vertical-align: top !important;
+  }
+
+  .print-body .print-sheet.landscape .bill .calc {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .print-body .print-sheet.landscape .bill tbody tr:nth-child(2) td:first-child {
+    white-space: normal !important;
+  }
+
+  .print-body .print-sheet.landscape .bill .num-row td {
+    white-space: normal !important;
+  }
 }

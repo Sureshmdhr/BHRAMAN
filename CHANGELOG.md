@@ -26,6 +26,11 @@
 ### Return row col 13 fix
 - `फुटकर विवरण` (col 13) now auto-fills `ट्याक्सी` on return row (was only on outbound because `field()` returned first match only; now uses `querySelectorAll` for all matching inputs)
 
+### Page 4 bill table print layout (exact Word widths + wrapping)
+- Print page 4 bill uses `table-layout: fixed` with exact column widths from Word `tblGrid` (twips → %)
+- `white-space: normal`, `overflow-wrap: break-word`, `vertical-align: top`, `height: auto` on print bill cells so text wraps to new lines and rows grow instead of clipping
+- All 16 column widths match Word exactly (col 1: 8.05%, col 2: 9.10%, ..., col 16: 4.91%)
+
 ### Print / PDF
 - `templates/print.html` regenerated from `form.html` panels; landscape for page 4
 - `calc-stay-daily` replaces `calc-stay`; `calc-stay-total` shows stay total
