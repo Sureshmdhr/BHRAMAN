@@ -563,6 +563,17 @@ body {
   border-bottom: none;
 }
 
+.print-body .print-sheet.landscape .bill .fill {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
 .print-body .blank-line {
   border-bottom: none;
 }
@@ -763,26 +774,26 @@ body {
   white-space: nowrap;
 }
 
-/* Match the Word form's column widths (tblGrid in twips, scaled to %). */
+/* Keep the Word form's column ratios while normalizing the total to 100%. */
 .bill {
   table-layout: fixed;
 }
-.bill colgroup col:nth-child(1) { width: 8.05%; }
-.bill colgroup col:nth-child(2) { width: 9.10%; }
-.bill colgroup col:nth-child(3) { width: 8.05%; }
-.bill colgroup col:nth-child(4) { width: 9.10%; }
-.bill colgroup col:nth-child(5) { width: 11.63%; }
-.bill colgroup col:nth-child(6) { width: 8.22%; }
-.bill colgroup col:nth-child(7) { width: 4.72%; }
-.bill colgroup col:nth-child(8) { width: 7.09%; }
-.bill colgroup col:nth-child(9) { width: 6.39%; }
-.bill colgroup col:nth-child(10) { width: 3.04%; }
-.bill colgroup col:nth-child(11) { width: 3.04%; }
-.bill colgroup col:nth-child(12) { width: 3.73%; }
-.bill colgroup col:nth-child(13) { width: 5.38%; }
-.bill colgroup col:nth-child(14) { width: 7.01%; }
-.bill colgroup col:nth-child(15) { width: 7.32%; }
-.bill colgroup col:nth-child(16) { width: 4.91%; }
+.bill colgroup col:nth-child(1) { width: 7.54%; }
+.bill colgroup col:nth-child(2) { width: 8.52%; }
+.bill colgroup col:nth-child(3) { width: 7.54%; }
+.bill colgroup col:nth-child(4) { width: 8.52%; }
+.bill colgroup col:nth-child(5) { width: 10.89%; }
+.bill colgroup col:nth-child(6) { width: 7.70%; }
+.bill colgroup col:nth-child(7) { width: 4.42%; }
+.bill colgroup col:nth-child(8) { width: 6.64%; }
+.bill colgroup col:nth-child(9) { width: 5.98%; }
+.bill colgroup col:nth-child(10) { width: 2.85%; }
+.bill colgroup col:nth-child(11) { width: 2.85%; }
+.bill colgroup col:nth-child(12) { width: 3.49%; }
+.bill colgroup col:nth-child(13) { width: 5.04%; }
+.bill colgroup col:nth-child(14) { width: 6.56%; }
+.bill colgroup col:nth-child(15) { width: 6.86%; }
+.bill colgroup col:nth-child(16) { width: 4.60%; }
 
 /* ===== Column/row resizers (screen only) ===== */
 .bill th,
@@ -1249,39 +1260,46 @@ body,
     font-size: 8.5pt;
   }
 
-  /* Page 4 bill: exact Word column widths + word wrap, auto row height */
+  /* Page 4 bill: fixed columns, visible borders, wrapping, and content-driven rows */
   .print-body .print-sheet.landscape .bill {
+    display: table !important;
     table-layout: fixed;
-    width: 100%;
-    border-collapse: collapse;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    border: 1px solid #000 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
   }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(1) { width: 8.05%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(2) { width: 9.10%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(3) { width: 8.05%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(4) { width: 9.10%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(5) { width: 11.63%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(6) { width: 8.22%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(7) { width: 4.72%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(8) { width: 7.09%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(9) { width: 6.39%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(10) { width: 3.04%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(11) { width: 3.04%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(12) { width: 3.73%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(13) { width: 5.38%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(14) { width: 7.01%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(15) { width: 7.32%; }
-  .print-body .print-sheet.landscape .bill colgroup col:nth-child(16) { width: 4.91%; }
 
   .print-body .print-sheet.landscape .bill th,
   .print-body .print-sheet.landscape .bill td {
+    min-width: 0 !important;
     border: 1px solid #000 !important;
+    border-color: #000 !important;
     white-space: normal !important;
-    overflow-wrap: break-word !important;
+    overflow-wrap: anywhere !important;
     word-wrap: break-word !important;
     height: auto !important;
     line-height: 1.25;
     vertical-align: top !important;
     box-sizing: border-box;
+  }
+
+  .print-body .print-sheet.landscape .bill tr {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .print-body .print-sheet.landscape .bill .fill {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
   }
 
   .print-body .print-sheet.landscape .bill .calc {
