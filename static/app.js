@@ -279,10 +279,12 @@ function inclusiveDays(a, b) {
     const साधन4 = field("भ्रमण साधन");
     if (साधन1 && साधन4 && (force || !साधन4.value)) साधन4.value = साधन1.value || "ट्याक्सी";
 
-    const फुटकरविवरण = field("फुटकर विवरण");
-    if (फुटकरविवरण && (force || !फुटकरविवरण.value)) फुटकरविवरण.value = "ट्याक्सी";
-    const फुटकरखर्च = field("फुटकर खर्च");
-    if (फुटकरखर्च && (force || !फुटकरखर्च.value)) फुटकरखर्च.value = "500";
+    document.querySelectorAll('.trip-form [name="फुटकर विवरण"]').forEach(function (el) {
+        if (force || !el.value) el.value = "ट्याक्सी";
+    });
+    document.querySelectorAll('.trip-form [name="फुटकर खर्च"]').forEach(function (el) {
+        if (force || !el.value) el.value = "500";
+    });
 
     const dep = field("प्रस्थान मिति");
     const arr = field("पहुँच मिति");

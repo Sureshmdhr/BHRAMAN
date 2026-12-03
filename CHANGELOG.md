@@ -18,6 +18,14 @@
 - New 🔄 Autofill refresh button calls `autoFillPage4(true)` to overwrite all fields with computed values
 - `applyRate(force)` respects the same rule: doesn't overwrite saved `दर` unless forced
 
+### Page 4 header layout
+- `नत्थी रसिद, बिल आदिको संख्या:` moved right above `भ्रमणको उद्देश्य`
+- Both rows centered horizontally via `.doc-row-center` CSS class
+- `कार्यालय` on its own row above
+
+### Return row col 13 fix
+- `फुटकर विवरण` (col 13) now auto-fills `ट्याक्सी` on return row (was only on outbound because `field()` returned first match only; now uses `querySelectorAll` for all matching inputs)
+
 ### Print / PDF
 - `templates/print.html` regenerated from `form.html` panels; landscape for page 4
 - `calc-stay-daily` replaces `calc-stay`; `calc-stay-total` shows stay total

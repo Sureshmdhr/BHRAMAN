@@ -596,6 +596,10 @@ body {
   justify-content: flex-end;
 }
 
+.doc-row-center {
+  justify-content: center;
+}
+
 .doc-row-right .input,
 .doc-row-right input.input,
 .doc-row-right select.input {
