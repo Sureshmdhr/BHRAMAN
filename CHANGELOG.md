@@ -28,8 +28,10 @@
 
 ### Page 4 bill table print layout (exact Word widths + wrapping)
 - Print page 4 bill uses `table-layout: fixed` with exact column widths from Word `tblGrid` (twips → %)
-- `white-space: normal`, `overflow-wrap: break-word`, `vertical-align: top`, `height: auto` on print bill cells so text wraps to new lines and rows grow instead of clipping
+- `white-space: normal`, `overflow-wrap: break-word`, `vertical-align: top`, `height: auto` on print bill cells so text wraps and rows grow instead of clipping
 - All 16 column widths match Word exactly (col 1: 8.05%, col 2: 9.10%, ..., col 16: 4.91%)
+- Print borders now `1px solid #000` (black) so they're visible on paper; `box-sizing: border-box` on cells
+
 
 ### Print / PDF
 - `templates/print.html` regenerated from `form.html` panels; landscape for page 4
