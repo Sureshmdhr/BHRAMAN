@@ -13,6 +13,11 @@
 - Return row col 7 = `0.25`; col 13–14 mirror outbound row
 - All auto-filled fields remain editable and overwritable
 
+### Saved data priority & autofill refresh
+- On edit load, saved values are preserved: `autoFillPage4()` runs with `force=false` and only fills empty fields
+- New 🔄 Autofill refresh button calls `autoFillPage4(true)` to overwrite all fields with computed values
+- `applyRate(force)` respects the same rule: doesn't overwrite saved `दर` unless forced
+
 ### Print / PDF
 - `templates/print.html` regenerated from `form.html` panels; landscape for page 4
 - `calc-stay-daily` replaces `calc-stay`; `calc-stay-total` shows stay total

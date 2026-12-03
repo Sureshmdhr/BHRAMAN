@@ -205,11 +205,11 @@
     setCalc("calc-grand", money(outTotal + stayDaily + retTotal));
   }
 
-  function applyRate() {
+  function applyRate(force = false) {
     const rank = field("दर्जा");
     if (!rank || !window.RATES) return;
     const value = window.RATES[rank.value];
-    if (value != null) setValueEverywhere("दर", value);
+    if (value != null && (force || !field("दर").value)) setValueEverywhere("दर", value);
   }
 
   function bsToDays(y, m, d) {
@@ -249,51 +249,62 @@ function inclusiveDays(a, b) {
     return n > 0 ? n : 1;
   }
 
-  function autoFillPage4() {
+  function autoFillPage4(force = false) {
     const देखि = field("भ्रमण गर्ने अवधिः देखि");
     const सम्म = field("भ्रमण गर्ने अवधिः सम्म");
     const डे = देखि ? parseDate(देखि.value) : null;
     let सं = सम्म ? parseDate(सम्म.value) : null;
 
-    // सम्म = देखि + 6 (BS)
+    // सम्म = देखि + 6 (BS) — only if सम्म empty or force
     if (डे && !सं) {
       const end = addBsDays(डे.year, डे.month, डे.day, 6);
-      if (सम्म) setValueEverywhere("भ्रमण गर्ने अवधिः सम्म", formatBs(end.year, end.month, end.day));
+      if (सम्म && (force || !सम्म.value)) {
+        setValueEverywhere("भ्रमण गर्ने अवधिः सम्म", formatBs(end.year, end.month, end.day));
+      }
       सं = { year: end.year, month: end.month, day: end.day };
     }
 
     const office = field("कार्यालय");
-    if (office) setValueEverywhere("प्रस्थान स्थान", office.value);
+    if (office && office.value && (force || !field("प्रस्थान स्थान").value)) {
+      setValueEverywhere("प्रस्थान स्थान", office.value);
+    }
 
     const startVal = डे ? formatBs(डे.year, डे.month, डे.day) : "";
     if (डे) {
-      setValueEverywhere("प्रस्थान मिति", startVal);
-      setValueEverywhere("पहुँच मिति", startVal);
+      if (force || !field("प्रस्थान मिति").value) setValueEverywhere("प्रस्थान मिति", startVal);
+      if (force || !field("पहुँच मिति").value) setValueEverywhere("पहुँच मिति", startVal);
     }
 
     const साधन1 = field("भ्रमण गर्ने साधन");
     const साधन4 = field("भ्रमण साधन");
-    if (साधन1 && साधन4 && !साधन4.value) साधन4.value = साधन1.value || "ट्याक्सी";
+    if (साधन1 && साधन4 && (force || !साधन4.value)) साधन4.value = साधन1.value || "ट्याक्सी";
 
     const फुटकरविवरण = field("फुटकर विवरण");
-    if (फुटकरविवरण && !फुटकरविवरण.value) फुटकरविवरण.value = "ट्याक्सी";
+    if (फुटकरविवरण && (force || !फुटकरविवरण.value)) फुटकरविवरण.value = "ट्याक्सी";
     const फुटकरखर्च = field("फुटकर खर्च");
-    if (फुटकरखर्च && !फुटकरखर्च.value) फुटकरखर्च.value = "500";
+    if (फुटकरखर्च && (force || !फुटकरखर्च.value)) फुटकरखर्च.value = "500";
 
     const dep = field("प्रस्थान मिति");
     const arr = field("पहुँच मिति");
-    setValueEverywhere(
-      "दैनिक भत्‍ता दिन",
-      String(inclusiveDays(dep ? dep.value : "", arr ? arr.value : ""))
-    );
+    if (force || !field("दैनिक भत्‍ता दिन").value) {
+      setValueEverywhere(
+        "दैनिक भत्‍ता दिन",
+        String(inclusiveDays(dep ? dep.value : "", arr ? arr.value : ""))
+      );
+    }
 
     if (सं) {
-      setValueEverywhere("फर्कने पहुँच मिति", सम्म ? सम्म.value : formatBs(सं.year, सं.month, सं.day));
+      const रिट4 = field("फर्कने पहुँच मिति");
+      if (force || !रिट4.value) {
+        setValueEverywhere("फर्कने पहुँच मिति", सम्म ? सम्म.value : formatBs(सं.year, सं.month, सं.day));
+      }
     }
-    setValueEverywhere(
-      "फर्किने जम्मा दिन",
-      String(inclusiveDays(डे ? startVal : "", सं ? formatBs(सं.year, सं.month, सं.day) : ""))
-    );
+    if (force || !field("फर्किने जम्मा दिन").value) {
+      setValueEverywhere(
+        "फर्किने जम्मा दिन",
+        String(inclusiveDays(डे ? startVal : "", सं ? formatBs(सं.year, सं.month, सं.day) : ""))
+      );
+    }
 
     // Stay date inputs: set from देखि+1 / सम्म-1 only if empty
     if (डे && सं) {
@@ -301,31 +312,31 @@ function inclusiveDays(a, b) {
       const e1 = addBsDays(सं.year, सं.month, सं.day, -1);
       const startInp = document.getElementById("stay-date-start");
       const endInp = document.getElementById("stay-date-end");
-      if (startInp && !startInp.value) startInp.value = formatBs(s1.year, s1.month, s1.day);
-      if (endInp && !endInp.value) endInp.value = formatBs(e1.year, e1.month, e1.day);
+      if (startInp && (force || !startInp.value)) startInp.value = formatBs(s1.year, s1.month, s1.day);
+      if (endInp && (force || !endInp.value)) endInp.value = formatBs(e1.year, e1.month, e1.day);
     }
-    // col 7 stay row: calculate from stay date inputs
+    // col 7 stay row: calculate from stay date inputs — only if empty unless force
     const stayStart = document.getElementById("stay-date-start");
     const stayEnd = document.getElementById("stay-date-end");
     if (stayStart && stayEnd) {
       const stayDays = inclusiveDays(stayStart.value, stayEnd.value);
-      setValueEverywhere("स्टे दिन", String(stayDays));
+      if (force || !field("स्टे दिन").value) setValueEverywhere("स्टे दिन", String(stayDays));
     }
 
     const स्थान1 = field("भ्रमण गर्ने स्थान");
     const पं3 = field("पहुँच स्थान");
-    if (स्थान1 && पं3 && !पं3.value) पं3.value = स्थान1.value;
+    if (स्थान1 && पं3 && (force || !पं3.value)) पं3.value = स्थान1.value;
 
     const रिट1 = field("फर्कने पहुँच स्थान");
-    if (स्थान1 && रिट1 && !रिट1.value) रिट1.value = स्थान1.value;
+    if (स्थान1 && रिट1 && (force || !रिट1.value)) रिट1.value = स्थान1.value;
 
     const रिट3 = field("कार्यालय");
-    if (रिट3) setValueEverywhere("कार्यालय", रिट3.value);
+    if (रिट3 && (force || !रिट3.value)) setValueEverywhere("कार्यालय", रिट3.value);
 
     const रिट7 = field("फर्किने जम्मा दिन");
-    if (रिट7) रिट7.value = "0.25";
+    if (रिट7 && (force || !रिट7.value)) रिट7.value = "0.25";
 
-    applyRate();
+    applyRate(force);
     recomputeBill();
   }
 
@@ -496,6 +507,8 @@ function inclusiveDays(a, b) {
     if (pv) pv.addEventListener("click", function () { openPrint(false); });
     const pr = document.getElementById("btn-print");
     if (pr) pr.addEventListener("click", function () { openPrint(true); });
+    const af = document.getElementById("btn-autofill");
+    if (af) af.addEventListener("click", function () { autoFillPage4(true); });
     wireSelection();
 
     document.querySelectorAll(".tab").forEach((tab) => {
