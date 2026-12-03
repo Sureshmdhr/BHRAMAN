@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ne">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}भ्रमण आदेश{% endblock %}</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">भ</span>
+          <div class="brand-text">
+            <h1>भ्रमण आदेश तथा खर्च विवरण</h1>
+            <p>Napi Department · Trip Order &amp; Expense Bill</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="nav-link" href="{{ url_for('index') }}">Records</a>
+          <a class="nav-link nav-cta" href="{{ url_for('new_record') }}">
+            + New trip
+          </a>
+        </nav>
+      </header>
+
+      <main class="container">{% block content %}{% endblock %}</main>
+
+      <footer class="footer">
+        <span>Bhraman GUI · Web</span>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='table-resize.js') }}"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

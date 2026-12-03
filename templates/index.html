@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Records · भ्रमण{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h2>Trip records</h2>
+    <p class="muted">
+      Search, edit, or generate the Word form for any trip.
+    </p>
+  </div>
+  <form class="search" method="get" action="{{ url_for('index') }}">
+    <input
+      type="search"
+      name="q"
+      value="{{ query }}"
+      placeholder="Search name, office, destination…"
+    />
+    <button class="btn" type="submit">Search</button>
+  </form>
+</section>
+
+{% if request.args.get('added') or request.args.get('saved') %}
+<div class="banner success">
+  Record saved (Excel row {{ request.args.get('added') or request.args.get('saved') }}).
+</div>
+{% endif %}
+
+<div class="print-toolbar">
+  <button type="button" class="btn primary" id="btn-print-selected">🖨 Print selected (A4)</button>
+  <span class="muted" id="sel-count">0 selected</span>
+</div>
+
+<section class="card">
+  <table class="records">
+    <thead>
+      <tr>
+        <th class="pick"><input type="checkbox" id="check-all" title="Select all" /></th>
+        <th>Name</th>
+        <th>Office</th>
+        <th>Destination</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Purpose</th>
+        <th class="actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for record in records %}
+      <tr>
+        <td class="pick"><input type="checkbox" class="row-check" value="{{ record.excel_row }}" /></td>
+        <td class="strong">{{ record.get('Name')|string }}</td>
+        <td>{{ record.get('कार्यालय')|string }}</td>
+        <td>{{ record.get('भ्रमण गर्ने स्थान')|string }}</td>
+        <td>{{ record.get('भ्रमण गर्ने अवधिः देखि')|string }}</td>
+        <td>{{ record.get('भ्रमण गर्ने अवधिः सम्म')|string }}</td>
+        <td class="purpose">{{ record.get('भ्रमण गर्ने उदेश्य')|string }}</td>
+        <td class="actions">
+          <a class="btn small" href="{{ url_for('edit_record', row=record.excel_row) }}">Edit</a>
+          <a class="btn small" href="{{ url_for('print_records', row=record.excel_row) }}" target="_blank">Print</a>
+          <a class="btn small primary" href="{{ url_for('generate', row=record.excel_row) }}">Word</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="8" class="empty">No records found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

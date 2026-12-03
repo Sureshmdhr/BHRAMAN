@@ -1,0 +1,348 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if record else 'New' }} trip · भ्रमण{% endblock %}
+
+{% macro inp(header, kind, id) %}
+  {% if kind == 'textarea' %}
+  <textarea class="input" id="{{ id }}" name="{{ header }}" rows="3">{{ values.get(header, '') }}</textarea>
+  {% elif kind == 'select' %}
+  <select class="input designation" id="{{ id }}" name="{{ header }}">
+    <option value=""></option>
+    {% for rank in ranks %}
+    <option value="{{ rank }}" {{ 'selected' if values.get(header) == rank else '' }}>{{ rank }}</option>
+    {% endfor %}
+  </select>
+  {% elif kind == 'date' %}
+  <div class="date-wrap">
+    <input class="input date-input" id="{{ id }}" name="{{ header }}" value="{{ values.get(header, '') }}" placeholder="YYYY/MM/DD" />
+    <button type="button" class="date-btn" data-target="{{ id }}" title="Calendar">📅</button>
+  </div>
+  {% elif kind == 'office' %}
+  <input class="input" id="{{ id }}" name="{{ header }}" value="{{ values.get(header, '') }}" list="office-list" />
+  {% elif kind == 'combo' %}
+  <input class="input" id="{{ id }}" name="{{ header }}" value="{{ values.get(header, '') }}" list="used-{{ id }}" />
+  <datalist id="used-{{ id }}">
+    {% for item in used.get(header, []) %}
+    <option value="{{ item }}"></option>
+    {% endfor %}
+  </datalist>
+  {% else %}
+  <input class="input" type="{{ 'number' if kind == 'number' else 'text' }}" id="{{ id }}" name="{{ header }}" value="{{ values.get(header, '') }}" {% if kind == 'number' %}step="any"{% endif %} />
+  {% endif %}
+{% endmacro %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h2>{{ 'Edit trip record' if record else 'New trip record' }}</h2>
+    <p class="muted">The full Word form. Only the highlighted fields are editable.</p>
+  </div>
+  <div class="print-toolbar">
+    <button type="button" class="btn" id="btn-preview">👁 Word preview</button>
+    <button type="button" class="btn primary" id="btn-print">🖨 Print / Save PDF</button>
+    <a class="btn" href="{{ url_for('index') }}">← Back</a>
+  </div>
+</section>
+
+{% if error %}
+<div class="banner error">{{ error }}</div>
+{% endif %}
+
+<form method="post" class="trip-form" autocomplete="off">
+  <div class="profile card">
+    <div class="profile-head">
+      <h3>User profile</h3>
+      <p class="muted">Pick a profile to auto-fill the constant fields.</p>
+    </div>
+    <select id="user-select" class="input">
+      <option value="">— Select profile —</option>
+      {% for user in users %}
+      <option value="{{ user.name }}">{{ user.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab active" data-tab="p1">Page 1 · आदेश</button>
+    <button type="button" class="tab" data-tab="p2">Page 2 · प्रतिवेदन</button>
+    <button type="button" class="tab" data-tab="p3">Page 3 · निवेदन</button>
+    <button type="button" class="tab" data-tab="p4">Page 4 · बिल</button>
+  </div>
+
+  <!-- ===================== PAGE 1 · भ्रमण आदेश ===================== -->
+  <div class="tab-panel active" id="panel-p1">
+  <section class="paper">
+    <div class="form-code">म.ले.पा. फारम नं. २२३&nbsp;&nbsp;साविक फारम नं. ३</div>
+    <div class="doc-header">
+      <div>नेपाल सरकार</div>
+      <div>भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालय</div>
+      <div>नापी विभाग</div>
+      <div class="doc-title underline">अन्तरदेशीय / अन्तराष्ट्रिय भ्रमण आदेश</div>
+    </div>
+
+    <div class="doc-row doc-row-right"><label>संख्या:</label>{{ inp('चिठ्ठी चलानी नं', 'text', 'p1-1') }}</div>
+    <div class="doc-row doc-row-right"><label>मिति:</label>{{ inp('मिति', 'date', 'p1-2') }}</div>
+    <div class="doc-row"><label>कर्मचारी संकेत नं:-</label>{{ inp('संकेत नं', 'combo', 'p1-3') }}</div>
+    <div class="doc-row"><label>भ्रमण गर्ने पदारिकारी वा कर्मचारीको नामः–</label>{{ inp('Name', 'combo', 'p1-4') }}</div>
+    <div class="doc-row"><label>पद:-</label>{{ inp('दर्जा', 'select', 'p1-5') }}</div>
+    <div class="doc-row"><label>कार्यालयः-</label>{{ inp('कार्यालय', 'combo', 'p1-6') }}</div>
+    <div class="doc-row"><label>भ्रमण गर्ने स्थान (विदेश भए मुलुक र सहर खुलाउने):-</label>{{ inp('भ्रमण गर्ने स्थान', 'office', 'p1-7') }}</div>
+    <div class="doc-row"><label>भ्रमण गर्ने उदेश्य:-</label>{{ inp('भ्रमण गर्ने उदेश्य', 'textarea', 'p1-8') }}</div>
+    <div class="doc-row">
+      <label>भ्रमण गर्ने अवधि:-</label>
+      <span class="inline">{{ inp('भ्रमण गर्ने अवधिः देखि', 'date', 'p1-9') }} देखि</span>
+      <span class="inline">{{ inp('भ्रमण गर्ने अवधिः सम्म', 'date', 'p1-10') }} सम्म</span>
+    </div>
+    <div class="doc-row"><label>भ्रमण गर्ने साधन:-</label>{{ inp('भ्रमण गर्ने साधन', 'combo', 'p1-11') }}</div>
+    <div class="doc-row"><label>भ्रमणको निमित्त माग भएको पेस्की खर्च:-</label><span class="blank-line"></span></div>
+    <div class="doc-row"><label>भ्रमण सम्वन्धि अन्य आदेशः–</label><span class="blank-line"></span></div>
+
+    <div class="sign-grid">
+      <div class="sign-col">
+        <div class="dots"></div>
+        <div>भ्रमण गर्ने पदाधिकारी</div>
+        <div>मिति:-</div>
+      </div>
+      <div class="sign-col">
+        <div class="dots"></div>
+        <div>भ्रमण स्वीकृत गर्ने पदाधिकारी</div>
+        <div>मिति:-</div>
+      </div>
+    </div>
+
+    <div class="admin-block">
+      <div class="doc-section plain">प्रसाशन शाखाले भर्ने:</div>
+      <div class="doc-row"><label class="plain">हाजिरी खातामा जनाएको मिति:</label><span class="blank-line"></span></div>
+      <div class="doc-row"><label class="plain">जनाउने कर्मचारीको दस्तखत:</label><span class="blank-line"></span></div>
+    </div>
+
+    <div class="doc-row"><label>उदेश्य:</label><span class="blank-line"></span></div>
+    <p class="doc-note">पदाधिकारी तथा कर्मचारीको भ्रमणलाई नियणन्त्रण तथा स्वीकृत गर्ने, भ्रमणको प्रयोजन प्रयोग हुने साधन तथा पेस्की समेत खुलाई बजेट तय गर्ने मुख्य उदेश्यले यो फारम विकास गरिएको छ।</p>
+    <div class="doc-section plain">फारम भर्ने तरिका:</div>
+    <p class="doc-note">भ्रमण आदेश भर्दा अन्तरदेशीय वा अन्तराष्ट्रिय के हो खुलाउने।</p>
+    <p class="doc-note">भ्रमण गर्ने कर्मचारीको नाम पद र ठेगाना खुल्ने विवरण भर्ने।</p>
+    <p class="doc-note">पेस्की लिए नलिएको उल्लेख गर्ने। यदि पेस्की लिएको भए रकम उल्लेख गर्न</p>
+  </section>
+  </div>
+
+  <!-- ===================== PAGE 2 · प्रतिवेदन ===================== -->
+  <div class="tab-panel" id="panel-p2">
+  <section class="paper">
+    <table class="report">
+      <tbody>
+        <tr class="center"><td colspan="3">नेपाल सरकार</td></tr>
+        <tr class="center"><td colspan="3">भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालय</td></tr>
+        <tr class="center"><td colspan="3">नापी विभाग</td></tr>
+        <tr class="center"><td colspan="3">कार्यालय कोड नं.:</td></tr>
+        <tr class="center strong"><td colspan="3">भ्रमण प्रतिवेदन ढाँचा</td></tr>
+        <tr><td colspan="3">भ्रमण आदेश नं.&nbsp;<span data-sync="चिठ्ठी चलानी नं">{{ values.get('चिठ्ठी चलानी नं', '') }}</span></td></tr>
+        <tr><td colspan="2">भ्रमण टोली प्रमुख</td><td></td></tr>
+        <tr><td colspan="3">भ्रमण अवधि ...<span data-sync="भ्रमण गर्ने अवधिः देखि">{{ values.get('भ्रमण गर्ने अवधिः देखि', '') }}</span> देखि <span data-sync="भ्रमण गर्ने अवधिः सम्म">{{ values.get('भ्रमण गर्ने अवधिः सम्म', '') }}</span> सम्म</td></tr>
+        <tr class="strong section"><td colspan="3">क. भ्रमणको उद्देश्यः</td></tr>
+        <tr><td colspan="3"><span data-sync="भ्रमण गर्ने उदेश्य">{{ values.get('भ्रमण गर्ने उदेश्य', '') }}</span></td></tr>
+        <tr class="strong section"><td colspan="3">ख. सम्पादित मुख्य मुख्य काम :</td></tr>
+        <tr><td class="num">१</td><td colspan="2">{{ inp('प्रतिवेदन ख.१.', 'combo', 'p2-r1') }}</td></tr>
+        <tr><td class="num">२</td><td colspan="2">{{ inp('प्रतिवेदन ख.२.', 'combo', 'p2-r2') }}</td></tr>
+        <tr><td class="num">३</td><td colspan="2">{{ inp('प्रतिवेदन ख.३.', 'combo', 'p2-r3') }}</td></tr>
+        <tr class="strong section"><td colspan="3">ग. सिकाइ तथा उपलब्धि:</td></tr>
+        <tr><td class="num">१</td><td colspan="2">{{ inp('प्रतिवेदन ग.१.', 'combo', 'p2-g1') }}</td></tr>
+        <tr><td class="num">२</td><td colspan="2">{{ inp('प्रतिवेदन ग.२.', 'combo', 'p2-g2') }}</td></tr>
+        <tr><td class="num">३</td><td colspan="2">{{ inp('प्रतिवेदन ग.३.', 'combo', 'p2-g3') }}</td></tr>
+        <tr class="strong section"><td colspan="3">घ. सारांश तथा सुझावहरू:</td></tr>
+        <tr><td class="num">१</td><td colspan="2">{{ inp('प्रतिवेदन ध.१.', 'combo', 'p2-d1') }}</td></tr>
+        <tr><td class="num">२</td><td colspan="2">{{ inp('प्रतिवेदन ध.२.', 'combo', 'p2-d2') }}</td></tr>
+        <tr class="strong section"><td colspan="3">ङ. भ्रमण पुष्टि गर्ने संलग्न कागजातको विवरण:</td></tr>
+        <tr><td class="num">१</td><td colspan="2">{{ inp('प्रतिवेदन ङ.१.', 'combo', 'p2-n1') }}</td></tr>
+        <tr><td class="num">२</td><td colspan="2">{{ inp('प्रतिवेदन ङ.२.', 'combo', 'p2-n2') }}</td></tr>
+        <tr class="sign-row"><td colspan="3">........................................</td></tr>
+        <tr class="strong section"><td colspan="3">भ्रमणमा जाने कर्मचारी</td></tr>
+        <tr><td>नाम:</td><td colspan="2"><span data-sync="Name">{{ values.get('Name', '') }}</span></td></tr>
+        <tr><td>पद:</td><td colspan="2"><span data-sync="दर्जा">{{ values.get('दर्जा', '') }}</span></td></tr>
+        <tr><td>मिति:</td><td colspan="2"><span data-sync="प्रतिवेदन मिति">{{ values.get('प्रतिवेदन मिति', '') }}</span></td></tr>
+        <tr><td>उदेश्य</td><td colspan="2"><span data-sync="भ्रमण गर्ने उदेश्य">{{ values.get('भ्रमण गर्ने उदेश्य', '') }}</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+  </div>
+
+  <!-- ===================== PAGE 3 · बिल ===================== -->
+  <div class="tab-panel" id="panel-p3">
+  <section class="paper">
+    <div class="letter">
+      <div class="doc-row letter-date"><label>मिति:</label>{{ inp('प्रतिवेदन मिति', 'date', 'p3-21') }}</div>
+      <p>श्रीमान् उपमहानिर्देशकज्यू,</p>
+      <p>नापी विभाग, मीनभवन, काठमाण्डौ</p>
+      <p class="strong letter-subject">बिषय: भ्रमण भत्ताको भुक्तानी बारे।</p>
+      <p class="letter-salute">महोदय,</p>
+      <p class="letter-body">
+        प्रस्तुत विषयमा यस विभागको मिति <span data-sync="मिति">{{ values.get('मिति', '') }}</span> को स्वीकृत भ्रमण आदेशानुसार
+        मिति <span data-sync="भ्रमण गर्ने अवधिः देखि">{{ values.get('भ्रमण गर्ने अवधिः देखि', '') }}</span> देखि <span data-sync="भ्रमण गर्ने अवधिः सम्म">{{ values.get('भ्रमण गर्ने अवधिः सम्म', '') }}</span> सम्म
+        <span data-sync="भ्रमण गर्ने स्थान">{{ values.get('भ्रमण गर्ने स्थान', '') }}</span> मा रहि <span data-sync="भ्रमण गर्ने उदेश्य">{{ values.get('भ्रमण गर्ने उदेश्य', '') }}</span> अवधिको
+        दैनिक भ्रमण भत्ताको भुक्तानीका लागि यो निवेदन पेश गरेको छु।साथै भ्रमण अवधिको इन्धन खपत विल यस साथ
+        संलग्न रहेको व्यहोरा अनुरोध गरिन्छ।
+      </p>
+      <div class="letter-sign">
+        <p class="strong">निवेदक</p>
+        <p><span data-sync="Name">{{ values.get('Name', '') }}</span></p>
+        <p><span data-sync="कार्यालय">{{ values.get('कार्यालय', '') }}</span></p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===================== PAGE 4 · बिल ===================== -->
+  <div class="tab-panel" id="panel-p4">
+  <section class="paper wide">
+    <div class="doc-title">नापी विभाग</div>
+    <div class="doc-title">दैनिक तथा भ्रमण खर्चको बिल</div>
+    <div class="doc-row"><label>नाम:</label><span class="fill"><span data-sync="Name">{{ values.get('Name', '') }}</span></span></div>
+    <div class="doc-row"><label>पद:</label><span class="fill"><span data-sync="दर्जा">{{ values.get('दर्जा', '') }}</span></span></div>
+    <div class="doc-row"><label>कार्यलय:</label><span class="fill"><span data-sync="कार्यालय">{{ values.get('कार्यालय', '') }}</span></span>
+      <label>नत्थी रसिद, बिल आदिको संख्या:</label><span class="blank-line"></span></div>
+    <div class="doc-row"><label>कर्मचारीको स्थायी ठेगाना:</label>{{ inp('ठेगाना', 'combo', 'p3-1') }}
+      <label>भ्रमणको उद्देश्य:</label><span class="fill"><span data-sync="भ्रमण गर्ने उदेश्य">{{ values.get('भ्रमण गर्ने उदेश्य', '') }}</span></span></div>
+
+    <table class="bill">
+      <colgroup>
+        <col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th colspan="2">प्रस्थान</th>
+          <th colspan="2">पहुँच</th>
+          <th rowspan="2">भ्रमण<br>साधन</th>
+          <th rowspan="2">भ्रमण<br>खर्च</th>
+          <th colspan="3">दैनिक भत्ता</th>
+          <th colspan="3">होटल बास खर्च</th>
+          <th colspan="2">फुटकर खर्च</th>
+          <th rowspan="2">कुल जम्मा</th>
+          <th rowspan="2">कैफियत</th>
+        </tr>
+        <tr>
+          <th>स्थान</th><th>मिति</th>
+          <th>स्थान</th><th>मिति</th>
+          <th>दिन</th><th>दर</th><th>जम्मा</th>
+          <th>दिन</th><th>दर</th><th>जम्मा</th>
+          <th>विवरण</th><th>जम्मा</th>
+        </tr>
+        <tr class="num-row">
+          <td>१</td><td>२</td><td>३</td><td>४</td><td>५</td><td>६</td>
+          <td>७</td><td>८</td><td>९</td><td>१०</td><td>११</td><td>१२</td>
+          <td>१३</td><td>१४</td><td>१५</td><td>१६</td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ inp('प्रस्थान स्थान', 'combo', 'p4-1') }}</td>
+          <td>{{ inp('प्रस्थान मिति', 'date', 'p4-2') }}</td>
+          <td>{{ inp('पहुँच स्थान', 'combo', 'p4-3') }}</td>
+          <td>{{ inp('पहुँच मिति', 'date', 'p4-4') }}</td>
+          <td>{{ inp('भ्रमण साधन', 'combo', 'p4-5') }}</td>
+          <td>{{ inp('जाने भाडा', 'number', 'p4-6') }}</td>
+          <td>{{ inp('दैनिक भत्‍ता दिन', 'number', 'p4-7') }}</td>
+          <td>{{ inp('दर', 'number', 'p4-8') }}</td>
+          <td class="calc" id="calc-out-allow">0/-</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td>{{ inp('फुटकर विवरण', 'combo', 'p4-9') }}</td>
+          <td>{{ inp('फुटकर खर्च', 'number', 'p4-10') }}</td>
+          <td class="calc" id="calc-out-total">0/-</td>
+          <td>{{ inp('कैफियत', 'text', 'p4-11') }}</td>
+        </tr>
+        <tr>
+          <td colspan="4">
+            <div class="date-wrap">
+              <input class="input date-input" id="stay-date-start" name="स्टे अवधि देखि" value="" placeholder="YYYY/MM/DD" />
+              <button type="button" class="date-btn" data-target="stay-date-start" title="Calendar">📅</button>
+            </div>
+            देखि
+            <div class="date-wrap">
+              <input class="input date-input" id="stay-date-end" name="स्टे अवधि सम्म" value="" placeholder="YYYY/MM/DD" />
+              <button type="button" class="date-btn" data-target="stay-date-end" title="Calendar">📅</button>
+            </div>
+            सम्म
+          </td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td>{{ inp('स्टे दिन', 'number', 'p4-7-stay') }}</td>
+          <td>{{ inp('दर', 'number', 'p4-8-stay') }}</td>
+          <td class="calc" id="calc-stay-daily">0/-</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="calc" id="calc-stay-total">0/-</td>
+          <td class="muted-cell">—</td>
+        </tr>
+        <tr>
+          <td>{{ inp('फर्कने पहुँच स्थान', 'combo', 'p4-16') }}</td>
+          <td>{{ inp('भ्रमण गर्ने अवधिः सम्म', 'date', 'p4-ret2') }}</td>
+          <td>{{ inp('कार्यालय', 'combo', 'p4-ret3') }}</td>
+          <td>{{ inp('भ्रमण गर्ने अवधिः सम्म', 'date', 'p4-ret4') }}</td>
+          <td>{{ inp('फर्कने भ्रमण साधन', 'combo', 'p4-18') }}</td>
+          <td>{{ inp('फर्कने भाडा', 'number', 'p4-19') }}</td>
+          <td>{{ inp('फर्किने जम्मा दिन', 'number', 'p4-20') }}</td>
+          <td>{{ inp('दर', 'number', 'p4-8-ret') }}</td>
+          <td class="calc" id="calc-ret-allow">0/-</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td>{{ inp('फुटकर विवरण', 'combo', 'p4-ret13') }}</td>
+          <td>{{ inp('फुटकर खर्च', 'number', 'p4-ret14') }}</td>
+          <td class="calc" id="calc-ret-total">0/-</td>
+          <td class="muted-cell">—</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="5" class="center strong">जम्मा</td>
+          <td class="calc" id="calc-total-fare">0/-</td>
+          <td colspan="2"></td>
+          <td class="calc" id="calc-total-allow">0/-</td>
+          <td colspan="3"></td>
+          <td colspan="2"></td>
+          <td class="calc strong" id="calc-grand">0/-</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="bill-summary">
+      <tbody>
+        <tr><td>१. भ्रमण खर्च (महल ६) को जम्मा रु.</td><td class="calc" id="sum-6">0/-</td>
+          <td rowspan="4" class="note">पेश भएको व्यहोरा ठीक छ, झुठा ठहरे प्रचलित कानुन बमोजिम सहनेछु, बुझाउनेछु।<br><br>जाँच गर्ने अधिकारीको दस्तखत:</td></tr>
+        <tr><td>२. सात (७) दिनको भ्रमण भत्ता (महल ९) को जम्मा रु.</td><td class="calc" id="sum-9">0/-</td></tr>
+        <tr><td>३. होटल बास खर्च (महल १२) को जम्मा रु.</td><td class="calc" id="sum-12">0/-</td></tr>
+        <tr><td>४. फुटकर खर्च (महल १४) को जम्मा रु.</td><td class="calc" id="sum-14">0/-</td></tr>
+        <tr><td>५. कुल जम्मा (महल १५) को जम्मा रु.</td><td class="calc strong" id="sum-15">0/-</td>
+          <td>स्वीकृत गर्ने अधिकारीको दस्तखत:</td></tr>
+        <tr><td>६. भ्रमण पेश्की रु.</td><td></td><td>भ्रमण गर्ने कर्मचारीको दस्तखत:<br><br>मिति:</td></tr>
+        <tr><td>७. खुद भुक्तानी पाउने रकम रु.</td><td class="calc" id="sum-net">0/-</td><td>मिति:</td></tr>
+      </tbody>
+    </table>
+
+    <div class="doc-row"><label>चिठ्ठी चलानी नं:</label><span class="fill"><span data-sync="चिठ्ठी चलानी नं">{{ values.get('चिठ्ठी चलानी नं', '') }}</span></span>
+      <label>मिति:</label>{{ inp('चिठ्ठी चलानी मिति', 'date', 'p3-20') }}</div>
+  </section>
+  </div>
+
+  <div class="form-actions">
+    <a class="btn" href="{{ url_for('index') }}">Cancel</a>
+    <button class="btn primary" type="submit">{{ 'Update record' if record else 'Add record' }}</button>
+  </div>
+</form>
+
+<datalist id="office-list">
+  {% for office in offices %}
+  <option value="{{ office }}"></option>
+  {% endfor %}
+</datalist>
+{% endblock %}
+
+{% block scripts %}
+<script id="print-data" type="application/json">{{ values | tojson }}</script>
+<script>
+  window.USERS = {{ users | tojson }};
+  window.RATES = {{ rates | tojson }};
+  window.BS_LENGTHS = {{ bs_lengths | tojson }};
+</script>
+{% endblock %}

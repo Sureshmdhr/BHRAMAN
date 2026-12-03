@@ -1,0 +1,23 @@
+# Changelog
+
+## [unreleased] — 2026-12-03
+
+### Page 4 (Bill) auto-fill & fields
+- `दर` (col 8) auto-filled on all three rows from `दर्जा` post rates (कम्प्युटर अधिकृत 1600, सर्भेक्षक 1200, अमिन 1200, नापी अधिकृत 1600)
+- `भ्रमण साधन` (col 5) defaults to `ट्याक्सी`, sourced from page 1 `भ्रमण गर्ने साधन`
+- `फुटकर विवरण` (col 13) defaults to `ट्याक्सी`; `फुटकर खर्च` (col 14) defaults to `500`
+- `भ्रमण गर्ने अवधिः सम्म` auto-fills as `देखि + 6` days (BS calendar-aware)
+- Stay row cols 1–4 merged into two date pickers (`स्टे अवधि देखि` / `स्टे अवधि सम्म`), defaulting to `देखि+1` / `सम्म-1`
+- Stay row col 7 (`स्टे दिन`) = inclusive days from stay dates; col 9 = `स्टे दिन × दर`; col 15 = stay total
+- Return row col 1 (`फर्कने पहुँच स्थान`) ← page 1 `भ्रमण गर्ने स्थान`; col 3 (`कार्यालय`) ← page 1 `कार्यालय`
+- Return row col 7 = `0.25`; col 13–14 mirror outbound row
+- All auto-filled fields remain editable and overwritable
+
+### Print / PDF
+- `templates/print.html` regenerated from `form.html` panels; landscape for page 4
+- `calc-stay-daily` replaces `calc-stay`; `calc-stay-total` shows stay total
+
+### Dependencies
+- `webapp.py`: `add_bs_days`, `stay_merged_text`, `stay_days_count` helpers; `BS_LENGTHS` template context
+- `static/app.js`: BS date arithmetic, `inclusiveDays`, `setValueEverywhere` sync across duplicate inputs
+- `templates/form.html`: `window.BS_LENGTHS`, stay date inputs, return row col 3/13/14 inputs

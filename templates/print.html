@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ne">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }} · भ्रमण</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script
+      src="{{ url_for('static', filename='table-resize.js') }}"
+      defer
+    ></script>
+  </head>
+  <body class="print-body">
+    <div class="print-toolbar">
+      <button class="btn primary" onclick="window.print()">🖨 Print / Save PDF</button>
+      <a class="btn" href="{{ url_for('index') }}">← Back</a>
+    </div>
+    {% for values in docs %}
+<!-- ===================== PAGE 1 · भ्रमण आदेश ===================== -->
+  <section class="print-sheet">
+<div class="tab-panel active" id="panel-p1">
+  <section class="paper">
+    <div class="form-code">म.ले.पा. फारम नं. २२३&nbsp;&nbsp;साविक फारम नं. ३</div>
+    <div class="doc-header">
+      <div>नेपाल सरकार</div>
+      <div>भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालय</div>
+      <div>नापी विभाग</div>
+      <div class="doc-title underline">अन्तरदेशीय / अन्तराष्ट्रिय भ्रमण आदेश</div>
+    </div>
+
+    <div class="doc-row doc-row-right"><label>संख्या:</label><span class="fill">{{ values.get('चिठ्ठी चलानी नं', '') }}</span></div>
+    <div class="doc-row doc-row-right"><label>मिति:</label><span class="fill">{{ values.get('मिति', '') }}</span></div>
+    <div class="doc-row"><label>कर्मचारी संकेत नं:-</label><span class="fill">{{ values.get('संकेत नं', '') }}</span></div>
+    <div class="doc-row"><label>भ्रमण गर्ने पदारिकारी वा कर्मचारीको नामः–</label><span class="fill">{{ values.get('Name', '') }}</span></div>
+    <div class="doc-row"><label>पद:-</label><span class="fill">{{ values.get('दर्जा', '') }}</span></div>
+    <div class="doc-row"><label>कार्यालयः-</label><span class="fill">{{ values.get('कार्यालय', '') }}</span></div>
+    <div class="doc-row"><label>भ्रमण गर्ने स्थान (विदेश भए मुलुक र सहर खुलाउने):-</label><span class="fill">{{ values.get('भ्रमण गर्ने स्थान', '') }}</span></div>
+    <div class="doc-row"><label>भ्रमण गर्ने उदेश्य:-</label><span class="fill">{{ values.get('भ्रमण गर्ने उदेश्य', '') }}</span></div>
+    <div class="doc-row">
+      <label>भ्रमण गर्ने अवधि:-</label>
+      <span class="inline"><span class="fill">{{ values.get('भ्रमण गर्ने अवधिः देखि', '') }}</span> देखि</span>
+      <span class="inline"><span class="fill">{{ values.get('भ्रमण गर्ने अवधिः सम्म', '') }}</span> सम्म</span>
+    </div>
+    <div class="doc-row"><label>भ्रमण गर्ने साधन:-</label><span class="fill">{{ values.get('भ्रमण गर्ने साधन', '') }}</span></div>
+    <div class="doc-row"><label>भ्रमणको निमित्त माग भएको पेस्की खर्च:-</label><span class="blank-line"></span></div>
+    <div class="doc-row"><label>भ्रमण सम्वन्धि अन्य आदेशः–</label><span class="blank-line"></span></div>
+
+    <div class="sign-grid">
+      <div class="sign-col">
+        <div class="dots"></div>
+        <div>भ्रमण गर्ने पदाधिकारी</div>
+        <div>मिति:-</div>
+      </div>
+      <div class="sign-col">
+        <div class="dots"></div>
+        <div>भ्रमण स्वीकृत गर्ने पदाधिकारी</div>
+        <div>मिति:-</div>
+      </div>
+    </div>
+
+    <div class="admin-block">
+      <div class="doc-section plain">प्रसाशन शाखाले भर्ने:</div>
+      <div class="doc-row"><label class="plain">हाजिरी खातामा जनाएको मिति:</label><span class="blank-line"></span></div>
+      <div class="doc-row"><label class="plain">जनाउने कर्मचारीको दस्तखत:</label><span class="blank-line"></span></div>
+    </div>
+
+    <div class="doc-row"><label>उदेश्य:</label><span class="blank-line"></span></div>
+    <p class="doc-note">पदाधिकारी तथा कर्मचारीको भ्रमणलाई नियणन्त्रण तथा स्वीकृत गर्ने, भ्रमणको प्रयोजन प्रयोग हुने साधन तथा पेस्की समेत खुलाई बजेट तय गर्ने मुख्य उदेश्यले यो फारम विकास गरिएको छ।</p>
+    <div class="doc-section plain">फारम भर्ने तरिका:</div>
+    <p class="doc-note">भ्रमण आदेश भर्दा अन्तरदेशीय वा अन्तराष्ट्रिय के हो खुलाउने।</p>
+    <p class="doc-note">भ्रमण गर्ने कर्मचारीको नाम पद र ठेगाना खुल्ने विवरण भर्ने।</p>
+    <p class="doc-note">पेस्की लिए नलिएको उल्लेख गर्ने। यदि पेस्की लिएको भए रकम उल्लेख गर्न</p>
+  </section>
+  </div>
+
+  <!-- ===================== PAGE 2 · प्रतिवेदन ===================== -->
+  </section>
+<section class="print-sheet">
+<div class="tab-panel" id="panel-p2">
+  <section class="paper">
+    <table class="report">
+      <tbody>
+        <tr class="center"><td colspan="3">नेपाल सरकार</td></tr>
+        <tr class="center"><td colspan="3">भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालय</td></tr>
+        <tr class="center"><td colspan="3">नापी विभाग</td></tr>
+        <tr class="center"><td colspan="3">कार्यालय कोड नं.:</td></tr>
+        <tr class="center strong"><td colspan="3">भ्रमण प्रतिवेदन ढाँचा</td></tr>
+        <tr><td colspan="3">भ्रमण आदेश नं.&nbsp;{{ values.get('चिठ्ठी चलानी नं', '') }}</td></tr>
+        <tr><td colspan="2">भ्रमण टोली प्रमुख</td><td></td></tr>
+        <tr><td colspan="3">भ्रमण अवधि ...{{ values.get('भ्रमण गर्ने अवधिः देखि', '') }} देखि {{ values.get('भ्रमण गर्ने अवधिः सम्म', '') }} सम्म</td></tr>
+        <tr class="strong section"><td colspan="3">क. भ्रमणको उद्देश्यः</td></tr>
+        <tr><td colspan="3">{{ values.get('भ्रमण गर्ने उदेश्य', '') }}</td></tr>
+        <tr class="strong section"><td colspan="3">ख. सम्पादित मुख्य मुख्य काम :</td></tr>
+        <tr><td class="num">१</td><td colspan="2"><span class="fill">{{ values.get('प्रतिवेदन ख.१.', '') }}</span></td></tr>
+        <tr><td class="num">२</td><td colspan="2"><span class="fill">{{ values.get('प्रतिवेदन ख.२.', '') }}</span></td></tr>
+        <tr><td class="num">३</td><td colspan="2"><span class="fill">{{ values.get('प्रतिवेदन ख.३.', '') }}</span></td></tr>
+        <tr class="strong section"><td colspan="3">ग. सिकाइ तथा उपलब्धि:</td></tr>
+        <tr><td class="num">१</td><td colspan="2"><span class="fill">{{ values.get('प्रतिवेदन ग.१.', '') }}</span></td></tr>
+        <tr><td class="num">२</td><td colspan="2"><span class="fill">{{ values.get('प्रतिवेदन ग.२.', '') }}</span></td></tr>
+        <tr><td class="num">३</td><td colspan="2"><span class="fill">{{ values.get('प्रतिवेदन ग.३.', '') }}</span></td></tr>
+        <tr class="strong section"><td colspan="3">घ. सारांश तथा सुझावहरू:</td></tr>
+        <tr><td class="num">१</td><td colspan="2"><span class="fill">{{ values.get('प्रतिवेदन ध.१.', '') }}</span></td></tr>
+        <tr><td class="num">२</td><td colspan="2"><span class="fill">{{ values.get('प्रतिवेदन ध.२.', '') }}</span></td></tr>
+        <tr class="strong section"><td colspan="3">ङ. भ्रमण पुष्टि गर्ने संलग्न कागजातको विवरण:</td></tr>
+        <tr><td class="num">१</td><td colspan="2"><span class="fill">{{ values.get('प्रतिवेदन ङ.१.', '') }}</span></td></tr>
+        <tr><td class="num">२</td><td colspan="2"><span class="fill">{{ values.get('प्रतिवेदन ङ.२.', '') }}</span></td></tr>
+        <tr class="sign-row"><td colspan="3">........................................</td></tr>
+        <tr class="strong section"><td colspan="3">भ्रमणमा जाने कर्मचारी</td></tr>
+        <tr><td>नाम:</td><td colspan="2">{{ values.get('Name', '') }}</td></tr>
+        <tr><td>पद:</td><td colspan="2">{{ values.get('दर्जा', '') }}</td></tr>
+        <tr><td>मिति:</td><td colspan="2">{{ values.get('प्रतिवेदन मिति', '') }}</td></tr>
+        <tr><td>उदेश्य</td><td colspan="2">{{ values.get('भ्रमण गर्ने उदेश्य', '') }}</td></tr>
+      </tbody>
+    </table>
+  </section>
+  </div>
+
+  <!-- ===================== PAGE 3 · बिल ===================== -->
+  </section>
+<section class="print-sheet">
+<div class="tab-panel" id="panel-p3">
+  <section class="paper">
+    <div class="letter">
+      <div class="doc-row letter-date"><label>मिति:</label><span class="fill">{{ values.get('प्रतिवेदन मिति', '') }}</span></div>
+      <p>श्रीमान् उपमहानिर्देशकज्यू,</p>
+      <p>नापी विभाग, मीनभवन, काठमाण्डौ</p>
+      <p class="strong letter-subject">बिषय: भ्रमण भत्ताको भुक्तानी बारे।</p>
+      <p class="letter-salute">महोदय,</p>
+      <p class="letter-body">
+        प्रस्तुत विषयमा यस विभागको मिति {{ values.get('मिति', '') }} को स्वीकृत भ्रमण आदेशानुसार
+        मिति {{ values.get('भ्रमण गर्ने अवधिः देखि', '') }} देखि {{ values.get('भ्रमण गर्ने अवधिः सम्म', '') }} सम्म
+        {{ values.get('भ्रमण गर्ने स्थान', '') }} मा रहि {{ values.get('भ्रमण गर्ने उदेश्य', '') }} अवधिको
+        दैनिक भ्रमण भत्ताको भुक्तानीका लागि यो निवेदन पेश गरेको छु।साथै भ्रमण अवधिको इन्धन खपत विल यस साथ
+        संलग्न रहेको व्यहोरा अनुरोध गरिन्छ।
+      </p>
+      <div class="letter-sign">
+        <p class="strong">निवेदक</p>
+        <p>{{ values.get('Name', '') }}</p>
+        <p>{{ values.get('कार्यालय', '') }}</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===================== PAGE 4 · बिल ===================== -->
+  </section>
+<section class="print-sheet landscape">
+<div class="tab-panel" id="panel-p4">
+  <section class="paper wide">
+    <div class="doc-title">नापी विभाग</div>
+    <div class="doc-title">दैनिक तथा भ्रमण खर्चको बिल</div>
+    <div class="doc-row"><label>नाम:</label><span class="fill">{{ values.get('Name', '') }}</span></div>
+    <div class="doc-row"><label>पद:</label><span class="fill">{{ values.get('दर्जा', '') }}</span></div>
+    <div class="doc-row"><label>कार्यलय:</label><span class="fill">{{ values.get('कार्यालय', '') }}</span>
+      <label>नत्थी रसिद, बिल आदिको संख्या:</label><span class="blank-line"></span></div>
+    <div class="doc-row"><label>कर्मचारीको स्थायी ठेगाना:</label><span class="fill">{{ values.get('ठेगाना', '') }}</span>
+      <label>भ्रमणको उद्देश्य:</label><span class="fill">{{ values.get('भ्रमण गर्ने उदेश्य', '') }}</span></div>
+
+    <table class="bill">
+      <colgroup>
+        <col><col><col><col><col><col><col><col><col><col><col><col><col><col><col><col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th colspan="2">प्रस्थान</th>
+          <th colspan="2">पहुँच</th>
+          <th rowspan="2">भ्रमण<br>साधन</th>
+          <th rowspan="2">भ्रमण<br>खर्च</th>
+          <th colspan="3">दैनिक भत्ता</th>
+          <th colspan="3">होटल बास खर्च</th>
+          <th colspan="2">फुटकर खर्च</th>
+          <th rowspan="2">कुल जम्मा</th>
+          <th rowspan="2">कैफियत</th>
+        </tr>
+        <tr>
+          <th>स्थान</th><th>मिति</th>
+          <th>स्थान</th><th>मिति</th>
+          <th>दिन</th><th>दर</th><th>जम्मा</th>
+          <th>दिन</th><th>दर</th><th>जम्मा</th>
+          <th>विवरण</th><th>जम्मा</th>
+        </tr>
+        <tr class="num-row">
+          <td>१</td><td>२</td><td>३</td><td>४</td><td>५</td><td>६</td>
+          <td>७</td><td>८</td><td>९</td><td>१०</td><td>११</td><td>१२</td>
+          <td>१३</td><td>१४</td><td>१५</td><td>१६</td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="fill">{{ values.get('प्रस्थान स्थान', '') }}</span></td>
+          <td><span class="fill">{{ values.get('प्रस्थान मिति') or values.get('भ्रमण गर्ने अवधिः देखि', '') }}</span></td>
+          <td><span class="fill">{{ values.get('पहुँच स्थान', '') }}</span></td>
+          <td><span class="fill">{{ values.get('पहुँच मिति') or values.get('भ्रमण गर्ने अवधिः सम्म', '') }}</span></td>
+          <td><span class="fill">{{ values.get('भ्रमण साधन', '') }}</span></td>
+          <td><span class="fill">{{ values.get('जाने भाडा', '') }}</span></td>
+          <td><span class="fill">{{ values.get('दैनिक भत्‍ता दिन', '') }}</span></td>
+          <td><span class="fill">{{ values.get('दर', '') }}</span></td>
+          <td class="calc" id="calc-out-allow">0/-</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td><span class="fill">{{ values.get('फुटकर विवरण', '') }}</span></td>
+          <td><span class="fill">{{ values.get('फुटकर खर्च', '') }}</span></td>
+          <td class="calc" id="calc-out-total">0/-</td>
+          <td><span class="fill">{{ values.get('कैफियत', '') }}</span></td>
+        </tr>
+        <tr>
+          <td colspan="4"><span class="fill">{{ values.get('स्टे अवधि देखि', '') }}</span> देखि <span class="fill">{{ values.get('स्टे अवधि सम्म', '') }}</span> सम्म</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td><span class="fill">{{ values.get('स्टे दिन', '') }}</span></td>
+          <td><span class="fill">{{ values.get('दर', '') }}</span></td>
+          <td class="calc" id="calc-stay-daily">0/-</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="calc" id="calc-stay-total">0/-</td>
+          <td class="muted-cell">—</td>
+        </tr>
+        <tr>
+          <td><span class="fill">{{ values.get('फर्कने पहुँच स्थान', '') }}</span></td>
+          <td><span class="fill">{{ values.get('भ्रमण गर्ने अवधिः सम्म', '') }}</span></td>
+          <td><span class="fill">{{ values.get('कार्यालय', '') }}</span></td>
+          <td><span class="fill">{{ values.get('भ्रमण गर्ने अवधिः सम्म', '') }}</span></td>
+          <td><span class="fill">{{ values.get('फर्कने भ्रमण साधन', '') }}</span></td>
+          <td><span class="fill">{{ values.get('फर्कने भाडा', '') }}</span></td>
+          <td><span class="fill">{{ values.get('फर्किने जम्मा दिन', '') }}</span></td>
+          <td><span class="fill">{{ values.get('दर', '') }}</span></td>
+          <td class="calc" id="calc-ret-allow">0/-</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td class="muted-cell">—</td>
+          <td><span class="fill">{{ values.get('फुटकर विवरण', '') }}</span></td>
+          <td><span class="fill">{{ values.get('फुटकर खर्च', '') }}</span></td>
+          <td class="calc" id="calc-ret-total">0/-</td>
+          <td class="muted-cell">—</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="5" class="center strong">जम्मा</td>
+          <td class="calc" id="calc-total-fare">0/-</td>
+          <td colspan="2"></td>
+          <td class="calc" id="calc-total-allow">0/-</td>
+          <td colspan="3"></td>
+          <td colspan="2"></td>
+          <td class="calc strong" id="calc-grand">0/-</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="bill-summary">
+      <tbody>
+        <tr><td>१. भ्रमण खर्च (महल ६) को जम्मा रु.</td><td class="calc" id="sum-6">0/-</td>
+          <td rowspan="4" class="note">पेश भएको व्यहोरा ठीक छ, झुठा ठहरे प्रचलित कानुन बमोजिम सहनेछु, बुझाउनेछु।<br><br>जाँच गर्ने अधिकारीको दस्तखत:</td></tr>
+        <tr><td>२. सात (७) दिनको भ्रमण भत्ता (महल ९) को जम्मा रु.</td><td class="calc" id="sum-9">0/-</td></tr>
+        <tr><td>३. होटल बास खर्च (महल १२) को जम्मा रु.</td><td class="calc" id="sum-12">0/-</td></tr>
+        <tr><td>४. फुटकर खर्च (महल १४) को जम्मा रु.</td><td class="calc" id="sum-14">0/-</td></tr>
+        <tr><td>५. कुल जम्मा (महल १५) को जम्मा रु.</td><td class="calc strong" id="sum-15">0/-</td>
+          <td>स्वीकृत गर्ने अधिकारीको दस्तखत:</td></tr>
+        <tr><td>६. भ्रमण पेश्की रु.</td><td></td><td>भ्रमण गर्ने कर्मचारीको दस्तखत:<br><br>मिति:</td></tr>
+        <tr><td>७. खुद भुक्तानी पाउने रकम रु.</td><td class="calc" id="sum-net">0/-</td><td>मिति:</td></tr>
+      </tbody>
+    </table>
+
+    <div class="doc-row"><label>चिठ्ठी चलानी नं:</label><span class="fill">{{ values.get('चिठ्ठी चलानी नं', '') }}</span>
+      <label>मिति:</label><span class="fill">{{ values.get('चिठ्ठी चलानी मिति', '') }}</span></div>
+  </section>
+  </div>
+</section>
+
+    {% endfor %}
+    <script>
+      {% if autoprint %}
+      window.addEventListener("load", function () { window.print(); });
+      {% endif %}
+    </script>
+  </body>
+</html>
