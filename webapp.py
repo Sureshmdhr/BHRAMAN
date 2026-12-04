@@ -384,17 +384,33 @@ def print_records():
         daily_days = to_float(d.get("दैनिक भत्‍ता दिन", ""))
         rate = to_float(d.get("दर", ""))
         d["col9_daily_allowance_amount"] = f"{daily_days * rate:g}"
-        # Compute col 15 (कुल जम्मा grand total)
+        # Compute bill-summary col2 values from total-row (R4 of main table)
         outbound_fare = to_float(d.get("जाने भाडा", ""))
-        incidental = to_float(d.get("फुटकर खर्च", ""))
+        # Get all फुटकर खर्च values (outbound row + return row)
+        total_incidental = 0.0
+        try:
+            raw_vals = record.values
+            for idx in record.header_indexes.get("फुटकर खर्च", []):
+                if idx < len(raw_vals):
+                    v = _display(raw_vals[idx])
+                    if v.strip():
+                        total_incidental += to_float(v)
+        except Exception:
+            pass
         stay_days = to_float(d.get("स्टे दिन", ""))
         hotel_rate = to_float(d.get("होटल बास दर", ""))
         stay_amount = stay_days * hotel_rate
         return_fare = to_float(d.get("फर्कने भाडा", ""))
         return_days = to_float(d.get("फर्किने जम्मा दिन", ""))
         return_allowance = return_days * rate
-        grand_total = outbound_fare + daily_days * rate + incidental + stay_amount + return_allowance + return_fare
-        d["col15_grand_total"] = f"{grand_total:g}"
+
+        # Bill-summary col2 values (from total-row R4 of main table)
+        d["bs_col2_r1"] = f"{outbound_fare + return_fare:g}"           # total fare (col 6)
+        d["bs_col2_r2"] = f"{daily_days * rate + stay_amount + return_allowance:g}"  # total allowance (col 9)
+        d["bs_col2_r4"] = f"{total_incidental:g}"                      # total incidental (col 14)
+        d["bs_col2_r5"] = f"{outbound_fare + daily_days * rate + total_incidental + stay_amount + return_allowance + return_fare:g}"  # grand total (col 15)
+
+        d["col15_grand_total"] = d["bs_col2_r5"]
         docs.append(d)
     return render_template(
         "print.html",

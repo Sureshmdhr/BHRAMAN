@@ -194,6 +194,9 @@
     const retFare = num("फर्कने भाडा");
     const outTotal = outAllow + incidental + outFare;
     const retTotal = retAllow + retFare + incidental;
+    const incidentalEls = document.querySelectorAll('.trip-form [name="फुटकर खर्च"]');
+    let totalIncidental = 0;
+    incidentalEls.forEach(el => { totalIncidental += parseFloat(el.value) || 0; });
     setCalc("calc-out-allow", money(outAllow));
     setCalc("calc-out-total", money(outTotal));
     setCalc("calc-stay-daily", money(stayDaily));
@@ -201,6 +204,7 @@
     setCalc("calc-ret-allow", money(retAllow));
     setCalc("calc-ret-total", money(retTotal));
     setCalc("calc-total-fare", money(outFare + retFare));
+    setCalc("calc-total-incidental", money(totalIncidental));
     setCalc("calc-total-allow", money(outAllow + stayDaily + retAllow));
     setCalc("calc-grand", money(outTotal + stayDaily + retTotal));
   }
