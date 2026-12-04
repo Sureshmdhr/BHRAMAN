@@ -905,10 +905,10 @@ def generate_document(record: TravelRecord, template_path: Path, output_path: Pa
             hotel_rate = float(stay_total) / float(stay_days)
         except (TypeError, ValueError, ZeroDivisionError):
             hotel_rate = None
-    # Column ७ (cell ६) = दिन, ८ (cell ७) = दर, ९ (cell ८) = जम्मा — same as the जाने/फर्कने rows.
-    _set_cell_text(bill.rows[10].cells[6], stay_days)
-    _set_money_cell(bill.rows[10].cells[7], hotel_rate)
-    _set_money_cell(bill.rows[10].cells[8], stay_total)
+    # Column १० (cell ९) = होटल दिन, ११ (cell १०) = होटल दर, १२ (cell ११) = होटल जम्मा.
+    _set_cell_text(bill.rows[10].cells[9], stay_days)
+    _set_money_cell(bill.rows[10].cells[10], hotel_rate)
+    _set_money_cell(bill.rows[10].cells[11], stay_total)
 
     _set_cell_text(bill.rows[11].cells[0], value("फर्कने पहुँच स्थान"))
     _set_cell_text(bill.rows[11].cells[1], value("फर्कने पहुँच मिति"))
