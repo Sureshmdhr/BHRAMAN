@@ -43,7 +43,8 @@
   - R4 col2 = total-row col 14 (total incidental = sum of फुटकर खर्च from all rows)
   - R5 col2 = total-row col 15 (grand total)
 - Added calc-total-incidental cell to main table total-row col 14
-- Added bs_col2_r1/r2/r4/r5 computed values in webapp.py print_records
+- Added bs_col2_r1/r2/r4/r5 computed values in webapp.py print_records AND edit_record (totals now show on both /edit and /print)
+- Added bs_total_days() module-level helper
 
 ### Dependencies
 - `webapp.py`: `add_bs_days`, `stay_merged_text`, `stay_days_count` helpers; `BS_LENGTHS` template context
