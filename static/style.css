@@ -989,6 +989,10 @@ body {
   vertical-align: middle;
 }
 
+.bill-summary td:nth-child(3) {
+  border: none;
+}
+
 .bill-summary .note {
   color: #6b7280;
   font-size: 12px;
@@ -1208,6 +1212,9 @@ body,
     padding: 1px 4px;
     vertical-align: middle !important;
   }
+  .print-body .bill-summary td:nth-child(3) {
+    border: none !important;
+  }
 
   .paper .input,
   .paper input.input,
@@ -1259,6 +1266,9 @@ body,
   .print-body .print-sheet.landscape .bill-summary td {
     font-size: 8.5pt;
     padding: 1px 4px;
+  }
+  .print-body .print-sheet.landscape .bill-summary td:nth-child(3) {
+    border: none !important;
   }
 
   .print-body .print-sheet.landscape .bill .input,
