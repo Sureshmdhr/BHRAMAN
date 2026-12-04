@@ -976,10 +976,15 @@ body {
   border-collapse: collapse;
   margin: 14px 0;
   font-size: 13px;
+  table-layout: fixed;
 }
 
+.bill-summary colgroup col:nth-child(1) { width: 34.3%; }
+.bill-summary colgroup col:nth-child(2) { width: 16%; }
+.bill-summary colgroup col:nth-child(3) { width: 49.7%; }
+
 .bill-summary td {
-  border: 1px solid #6b7280;
+  border: 1px solid #000;
   padding: 6px 8px;
   vertical-align: middle;
 }
@@ -1198,8 +1203,10 @@ body,
   }
 
   .print-body .bill-summary td {
+    border: 1px solid #000 !important;
     font-size: 8.5pt;
     padding: 1px 4px;
+    vertical-align: middle !important;
   }
 
   .paper .input,
@@ -1276,8 +1283,8 @@ body,
   .print-body .print-sheet.landscape .bill th,
   .print-body .print-sheet.landscape .bill td {
     min-width: 0 !important;
-    border: 1px solid #000 !important;
-    border-color: #000 !important;
+    border: none !important;
+    border-color: transparent !important;
     white-space: normal !important;
     overflow-wrap: anywhere !important;
     word-wrap: break-word !important;
