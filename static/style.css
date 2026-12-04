@@ -612,7 +612,8 @@ body {
 }
 
 .doc-row-split {
-  justify-content: space-between;
+  justify-content: center;
+  gap: 24px;
 }
 
 .doc-row-split > .left,
