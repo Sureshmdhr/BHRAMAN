@@ -48,6 +48,7 @@
 - Live updates: bill-summary col2 values recompute on-the-fly in browser when table 1 fields change (जाने भाडा, फर्कने भाडा, दर, दैनिक भत्ता दिन, स्टे दिन, होटल बास दर, फर्किने जम्मा दिन, फुटकर खर्च)
 - Added id="bs-r1|r2|r4|r5" to bill-summary col2 cells in both templates
 - Added updateBillSummary() JS function wired to input/change events
+- All bill-summary col2 amounts show /- suffix (e.g. 5400/-) on both server render and live updates
 
 ### Dependencies
 - `webapp.py`: `add_bs_days`, `stay_merged_text`, `stay_days_count` helpers; `BS_LENGTHS` template context
