@@ -51,7 +51,9 @@
 - All bill-summary col2 amounts show /- suffix (e.g. 5400/-) on both server render and live updates
 - All amount input fields on page 4 form show /- suffix span next to them (going fare, rates, incidental on all 3 rows)
 - All amount fill cells on page 4 print show /- suffix span next to them
-- Added .unit CSS class for small gray /- suffix styling
+- Added .unit CSS class for small gray /- suffix styling with white-space: nowrap (keeps /- inline)
+- Bill table cells: white-space: normal + overflow-wrap: anywhere for text wrapping
+- Col 5 width: 10.89% → 7.00%, col 6: 7.70% → 11.59%; col 5 text wraps to 2 lines if needed
 
 ### Dependencies
 - `webapp.py`: `add_bs_days`, `stay_merged_text`, `stay_days_count` helpers; `BS_LENGTHS` template context
