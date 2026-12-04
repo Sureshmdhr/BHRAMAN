@@ -49,6 +49,9 @@
 - Added id="bs-r1|r2|r4|r5" to bill-summary col2 cells in both templates
 - Added updateBillSummary() JS function wired to input/change events
 - All bill-summary col2 amounts show /- suffix (e.g. 5400/-) on both server render and live updates
+- All amount input fields on page 4 form show /- suffix span next to them (going fare, rates, incidental on all 3 rows)
+- All amount fill cells on page 4 print show /- suffix span next to them
+- Added .unit CSS class for small gray /- suffix styling
 
 ### Dependencies
 - `webapp.py`: `add_bs_days`, `stay_merged_text`, `stay_days_count` helpers; `BS_LENGTHS` template context

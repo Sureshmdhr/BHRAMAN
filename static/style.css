@@ -738,6 +738,12 @@ body {
   font-size: 15px;
 }
 
+.unit {
+  font-size: 0.85em;
+  margin-left: 2px;
+  opacity: 0.7;
+}
+
 .bill td .date-wrap {
   justify-content: center;
 }
