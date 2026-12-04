@@ -361,10 +361,10 @@ def edit_record(row):
     return_days = to_float(values.get("फर्किने जम्मा दिन", ""))
     return_allowance = return_days * rate
 
-    values["bs_col2_r1"] = f"{outbound_fare + return_fare:g}"
-    values["bs_col2_r2"] = f"{daily_days * rate + stay_amount + return_allowance:g}"
-    values["bs_col2_r4"] = f"{total_incidental:g}"
-    values["bs_col2_r5"] = f"{outbound_fare + daily_days * rate + total_incidental + stay_amount + return_allowance + return_fare:g}"
+    values["bs_col2_r1"] = f"{outbound_fare + return_fare:g}/-"
+    values["bs_col2_r2"] = f"{daily_days * rate + stay_amount + return_allowance:g}/-"
+    values["bs_col2_r4"] = f"{total_incidental:g}/-"
+    values["bs_col2_r5"] = f"{outbound_fare + daily_days * rate + total_incidental + stay_amount + return_allowance + return_fare:g}/-"
     values["col15_grand_total"] = values["bs_col2_r5"]
     return render_template(
         "form.html", pages=PAGES, values=values, record=record, **_context()
@@ -451,10 +451,10 @@ def print_records():
         return_allowance = return_days * rate
 
         # Bill-summary col2 values (from total-row R4 of main table)
-        d["bs_col2_r1"] = f"{outbound_fare + return_fare:g}"           # total fare (col 6)
-        d["bs_col2_r2"] = f"{daily_days * rate + stay_amount + return_allowance:g}"  # total allowance (col 9)
-        d["bs_col2_r4"] = f"{total_incidental:g}"                      # total incidental (col 14)
-        d["bs_col2_r5"] = f"{outbound_fare + daily_days * rate + total_incidental + stay_amount + return_allowance + return_fare:g}"  # grand total (col 15)
+        d["bs_col2_r1"] = f"{outbound_fare + return_fare:g}/-"           # total fare (col 6)
+        d["bs_col2_r2"] = f"{daily_days * rate + stay_amount + return_allowance:g}/-"  # total allowance (col 9)
+        d["bs_col2_r4"] = f"{total_incidental:g}/-"                      # total incidental (col 14)
+        d["bs_col2_r5"] = f"{outbound_fare + daily_days * rate + total_incidental + stay_amount + return_allowance + return_fare:g}/-"  # grand total (col 15)
 
         d["col15_grand_total"] = d["bs_col2_r5"]
         docs.append(d)
