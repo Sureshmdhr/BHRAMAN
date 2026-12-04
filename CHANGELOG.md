@@ -35,7 +35,7 @@
 
 ### Bill summary table borders and layout
 - Main bill table borders visible on print (`1px solid #000`)
-- bill-summary table borders hidden on print and screen (`border: none`)
+- bill-summary table borders visible on print and screen (`1px solid #000`)
 - bill-summary first column width = 34.3% (spans main table cols 1-4)
 - bill-summary col2 = 16%, col3 = 49.7%
 - Add colgroup to bill-summary in both form.html and print.html

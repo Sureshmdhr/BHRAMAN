@@ -984,7 +984,7 @@ body {
 .bill-summary colgroup col:nth-child(3) { width: 49.7%; }
 
 .bill-summary td {
-  border: none;
+  border: 1px solid #000;
   padding: 6px 8px;
   vertical-align: middle;
 }
@@ -1203,7 +1203,7 @@ body,
   }
 
   .print-body .bill-summary td {
-    border: none !important;
+    border: 1px solid #000 !important;
     font-size: 8.5pt;
     padding: 1px 4px;
     vertical-align: middle !important;
