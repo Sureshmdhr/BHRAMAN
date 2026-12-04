@@ -362,7 +362,7 @@ def edit_record(row):
     return_allowance = return_days * rate
 
     values["bs_col2_r1"] = f"{outbound_fare + return_fare:g}/-"
-    values["bs_col2_r2"] = f"{daily_days * rate + stay_amount + return_allowance:g}/-"
+    values["bs_col2_r2"] = f"{daily_days * rate:g}/-"  # daily allowance total (col 9)
     values["bs_col2_r4"] = f"{total_incidental:g}/-"
     values["bs_col2_r5"] = f"{outbound_fare + daily_days * rate + total_incidental + stay_amount + return_allowance + return_fare:g}/-"
     values["col15_grand_total"] = values["bs_col2_r5"]
@@ -452,7 +452,7 @@ def print_records():
 
         # Bill-summary col2 values (from total-row R4 of main table)
         d["bs_col2_r1"] = f"{outbound_fare + return_fare:g}/-"           # total fare (col 6)
-        d["bs_col2_r2"] = f"{daily_days * rate + stay_amount + return_allowance:g}/-"  # total allowance (col 9)
+        d["bs_col2_r2"] = f"{daily_days * rate:g}/-"  # daily allowance total (col 9)
         d["bs_col2_r4"] = f"{total_incidental:g}/-"                      # total incidental (col 14)
         d["bs_col2_r5"] = f"{outbound_fare + daily_days * rate + total_incidental + stay_amount + return_allowance + return_fare:g}/-"  # grand total (col 15)
 

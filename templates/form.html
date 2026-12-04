@@ -197,8 +197,14 @@
     <div class="doc-title">दैनिक तथा भ्रमण खर्चको बिल</div>
     <div class="doc-row"><label>नाम:</label><span class="fill"><span data-sync="Name">{{ values.get('Name', '') }}</span></span></div>
     <div class="doc-row"><label>पद:</label><span class="fill"><span data-sync="दर्जा">{{ values.get('दर्जा', '') }}</span></span></div>
-    <div class="doc-row doc-row-split"><label>कार्यलय:</label><span class="fill"><span data-sync="कार्यालय">{{ values.get('कार्यालय', '') }}</span></span> <label>नत्थी रसिद, बिल आदिको संख्या:</label><span class="blank-line"></span></div>
-    <div class="doc-row doc-row-split"><label>कर्मचारीको स्थायी ठेगाना:</label>{{ inp('ठेगाना', 'combo', 'p3-1') }}<label>भ्रमणको उद्देश्य:</label><span class="fill"><span data-sync="भ्रमण गर्ने उदेश्य">{{ values.get('भ्रमण गर्ने उदेश्य', '') }}</span></span></div>
+    <div class="doc-row doc-row-split">
+      <div class="left"><label>कार्यालय:</label><span class="fill"><span data-sync="कार्यालय">{{ values.get('कार्यालय', '') }}</span></span></div>
+      <div class="right"><label>नत्थी रसिद, बिल आदिको संख्या:</label><span class="blank-line"></span></div>
+    </div>
+    <div class="doc-row doc-row-split">
+      <div class="left"><label>कर्मचारीको स्थायी ठेगाना:</label>{{ inp('ठेगाना', 'combo', 'p3-1') }}</div>
+      <div class="right"><label>भ्रमणको उद्देश्य:</label><span class="fill"><span data-sync="भ्रमण गर्ने उदेश्य">{{ values.get('भ्रमण गर्ने उदेश्य', '') }}</span></span></div>
+    </div>
 
     <table class="bill">
       <colgroup>
