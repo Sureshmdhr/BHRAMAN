@@ -98,14 +98,17 @@ def stay_days_count(deki, samm):
         return ""
     s1 = add_bs_days(dy, dm, dd, 1)
     e1 = add_bs_days(sy, sm, sd, -1)
+    n = bs_total_days(e1[0], e1[1], e1[2]) - bs_total_days(s1[0], s1[1], s1[2]) + 1
+    return str(n if n > 0 else 1)
 
-    def total_days(y, m, d):
-        total = d
-        for yy in range(bs_calendar.MIN_YEAR, y):
-            total += bs_calendar.year_length(yy)
-        for mm in range(1, m):
-            total += bs_calendar.month_length(y, mm)
-        return total
+
+def bs_total_days(y, m, d):
+    total = d
+    for yy in range(bs_calendar.MIN_YEAR, y):
+        total += bs_calendar.year_length(yy)
+    for mm in range(1, m):
+        total += bs_calendar.month_length(y, mm)
+    return total
 
     n = total_days(e1[0], e1[1], e1[2]) - total_days(s1[0], s1[1], s1[2]) + 1
     return str(n if n > 0 else 1)
@@ -313,6 +316,56 @@ def edit_record(row):
             ), 400
         return redirect(url_for("index", saved=row))
     values = {header: _display(record.get(header)) for header in _all_headers()}
+    # Add bill-summary col2 computed values
+    deki = values.get("भ्रमण गर्ने अवधिः देखि", "")
+    samm = values.get("भ्रमण गर्ने अवधिः सम्म", "")
+    values["स्टे अवधि देखि"] = ""
+    values["स्टे अवधि सम्म"] = ""
+    values["स्टे दिन"] = ""
+    values["col9_daily_allowance_amount"] = ""
+    values["col15_grand_total"] = ""
+    values["bs_col2_r1"] = ""
+    values["bs_col2_r2"] = ""
+    values["bs_col2_r4"] = ""
+    values["bs_col2_r5"] = ""
+    if deki and samm:
+        try:
+            dy, dm, dd = (int(x) for x in deki.split("/"))
+            sy, sm, sd = (int(x) for x in samm.split("/"))
+            s1 = add_bs_days(dy, dm, dd, 1)
+            e1 = add_bs_days(sy, sm, sd, -1)
+            values["स्टे अवधि देखि"] = f"{s1[0]}/{s1[1]:02d}/{s1[2]:02d}"
+            values["स्टे अवधि सम्म"] = f"{e1[0]}/{e1[1]:02d}/{e1[2]:02d}"
+            n = bs_total_days(e1[0], e1[1], e1[2]) - bs_total_days(s1[0], s1[1], s1[2]) + 1
+            values["स्टे दिन"] = str(n if n > 0 else 1)
+        except ValueError:
+            pass
+    # Compute bill-summary col2 values from total-row (R4 of main table)
+    outbound_fare = to_float(values.get("जाने भाडा", ""))
+    rate = to_float(values.get("दर", ""))
+    daily_days = to_float(values.get("दैनिक भत्‍ता दिन", ""))
+    total_incidental = 0.0
+    try:
+        raw_vals = record.values
+        for idx in record.header_indexes.get("फुटकर खर्च", []):
+            if idx < len(raw_vals):
+                v = _display(raw_vals[idx])
+                if v.strip():
+                    total_incidental += to_float(v)
+    except Exception:
+        pass
+    stay_days = to_float(values.get("स्टे दिन", ""))
+    hotel_rate = to_float(values.get("होटल बास दर", ""))
+    stay_amount = stay_days * hotel_rate
+    return_fare = to_float(values.get("फर्कने भाडा", ""))
+    return_days = to_float(values.get("फर्किने जम्मा दिन", ""))
+    return_allowance = return_days * rate
+
+    values["bs_col2_r1"] = f"{outbound_fare + return_fare:g}"
+    values["bs_col2_r2"] = f"{daily_days * rate + stay_amount + return_allowance:g}"
+    values["bs_col2_r4"] = f"{total_incidental:g}"
+    values["bs_col2_r5"] = f"{outbound_fare + daily_days * rate + total_incidental + stay_amount + return_allowance + return_fare:g}"
+    values["col15_grand_total"] = values["bs_col2_r5"]
     return render_template(
         "form.html", pages=PAGES, values=values, record=record, **_context()
     )
@@ -369,14 +422,7 @@ def print_records():
                 e1 = add_bs_days(sy, sm, sd, -1)
                 d["स्टे अवधि देखि"] = f"{s1[0]}/{s1[1]:02d}/{s1[2]:02d}"
                 d["स्टे अवधि सम्म"] = f"{e1[0]}/{e1[1]:02d}/{e1[2]:02d}"
-                def total_days(y, m, day):
-                    total = day
-                    for yy in range(bs_calendar.MIN_YEAR, y):
-                        total += bs_calendar.year_length(yy)
-                    for mm in range(1, m):
-                        total += bs_calendar.month_length(y, mm)
-                    return total
-                n = total_days(e1[0], e1[1], e1[2]) - total_days(s1[0], s1[1], s1[2]) + 1
+                n = bs_total_days(e1[0], e1[1], e1[2]) - bs_total_days(s1[0], s1[1], s1[2]) + 1
                 d["स्टे दिन"] = str(n if n > 0 else 1)
             except ValueError:
                 pass
