@@ -34,10 +34,11 @@
 - `calc-stay-daily` replaces `calc-stay`; `calc-stay-total` shows stay total
 
 ### Bill summary table borders and layout
-- Main bill table borders hidden on print (`border: none`)
-- bill-summary table borders visible (`1px solid #000`) on print and screen
+- Main bill table borders visible on print (`1px solid #000`)
+- bill-summary table borders hidden on print and screen (`border: none`)
 - bill-summary first column width = 34.3% (spans main table cols 1-4)
 - bill-summary col2 = 16%, col3 = 49.7%
+- Add colgroup to bill-summary in both form.html and print.html
 
 ### Dependencies
 - `webapp.py`: `add_bs_days`, `stay_merged_text`, `stay_days_count` helpers; `BS_LENGTHS` template context
