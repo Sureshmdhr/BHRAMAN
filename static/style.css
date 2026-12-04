@@ -615,6 +615,13 @@ body {
   justify-content: space-between;
 }
 
+.doc-row-split > .left,
+.doc-row-split > .right {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
 .doc-row-right .input,
 .doc-row-right input.input,
 .doc-row-right select.input {
