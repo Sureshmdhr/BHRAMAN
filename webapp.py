@@ -354,17 +354,38 @@ def edit_record(row):
                     total_incidental += to_float(v)
     except Exception:
         pass
-    stay_days = to_float(values.get("स्टे दिन", ""))
-    hotel_rate = to_float(values.get("होटल बास दर", ""))
-    stay_amount = stay_days * hotel_rate
+    stay_idx = record.header_indexes.get("बस्ने दैनिक जम्मा", [])
+    stay_amount = to_float(record.values[stay_idx[0]]) if stay_idx and stay_idx[0] < len(record.values) else 0.0
     return_fare = to_float(values.get("फर्कने भाडा", ""))
     return_days = to_float(values.get("फर्किने जम्मा दिन", ""))
     return_allowance = return_days * rate
 
-    values["bs_col2_r1"] = f"{outbound_fare + return_fare:g}/-"
-    values["bs_col2_r2"] = f"{daily_days * rate + stay_amount + return_allowance:g}/-"  # total allowance (col 9)
-    values["bs_col2_r4"] = f"{total_incidental:g}/-"
-    values["bs_col2_r5"] = f"{outbound_fare + daily_days * rate + total_incidental + stay_amount + return_allowance + return_fare:g}/-"
+    # Read pre-computed column totals from Excel (header_indexes keys "6", "9", "14", "15")
+    def _col_total(key):
+        idxs = record.header_indexes.get(key, [])
+        if idxs and idxs[0] < len(record.values):
+            return to_float(record.values[idxs[0]])
+        return None
+
+    col6_total = _col_total("6")
+    col9_total = _col_total("9")
+    col14_total = _col_total("14")
+    col15_total = _col_total("15")
+
+    # Fall back to computation if pre-computed values not available
+    if col6_total is None:
+        col6_total = outbound_fare + return_fare
+    if col9_total is None:
+        col9_total = daily_days * rate + stay_amount + return_allowance
+    if col14_total is None:
+        col14_total = total_incidental
+    if col15_total is None:
+        col15_total = outbound_fare + col9_total + col14_total + return_fare
+
+    values["bs_col2_r1"] = f"{col6_total:g}/-"
+    values["bs_col2_r2"] = f"{col9_total:g}/-"
+    values["bs_col2_r4"] = f"{col14_total:g}/-"
+    values["bs_col2_r5"] = f"{col15_total:g}/-"
     values["col15_grand_total"] = values["bs_col2_r5"]
     return render_template(
         "form.html", pages=PAGES, values=values, record=record, **_context()
@@ -443,18 +464,39 @@ def print_records():
                         total_incidental += to_float(v)
         except Exception:
             pass
-        stay_days = to_float(d.get("स्टे दिन", ""))
-        hotel_rate = to_float(d.get("होटल बास दर", ""))
-        stay_amount = stay_days * hotel_rate
+        stay_idx = record.header_indexes.get("बस्ने दैनिक जम्मा", [])
+        stay_amount = to_float(record.values[stay_idx[0]]) if stay_idx and stay_idx[0] < len(record.values) else 0.0
         return_fare = to_float(d.get("फर्कने भाडा", ""))
         return_days = to_float(d.get("फर्किने जम्मा दिन", ""))
         return_allowance = return_days * rate
 
+        # Read pre-computed column totals from Excel (header_indexes keys "6", "9", "14", "15")
+        def _col_total(key):
+            idxs = record.header_indexes.get(key, [])
+            if idxs and idxs[0] < len(record.values):
+                return to_float(record.values[idxs[0]])
+            return None
+
+        col6_total = _col_total("6")
+        col9_total = _col_total("9")
+        col14_total = _col_total("14")
+        col15_total = _col_total("15")
+
+        # Fall back to computation if pre-computed values not available
+        if col6_total is None:
+            col6_total = outbound_fare + return_fare
+        if col9_total is None:
+            col9_total = daily_days * rate + stay_amount + return_allowance
+        if col14_total is None:
+            col14_total = total_incidental
+        if col15_total is None:
+            col15_total = outbound_fare + col9_total + col14_total + return_fare
+
         # Bill-summary col2 values (from total-row R4 of main table)
-        d["bs_col2_r1"] = f"{outbound_fare + return_fare:g}/-"           # total fare (col 6)
-        d["bs_col2_r2"] = f"{daily_days * rate:g}/-"  # daily allowance total (col 9)
-        d["bs_col2_r4"] = f"{total_incidental:g}/-"                      # total incidental (col 14)
-        d["bs_col2_r5"] = f"{outbound_fare + daily_days * rate + total_incidental + stay_amount + return_allowance + return_fare:g}/-"  # grand total (col 15)
+        d["bs_col2_r1"] = f"{col6_total:g}/-"
+        d["bs_col2_r2"] = f"{col9_total:g}/-"
+        d["bs_col2_r4"] = f"{col14_total:g}/-"
+        d["bs_col2_r5"] = f"{col15_total:g}/-"
 
         d["col15_grand_total"] = d["bs_col2_r5"]
         docs.append(d)
