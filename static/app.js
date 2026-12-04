@@ -209,6 +209,34 @@
     setCalc("calc-grand", money(outTotal + stayDaily + retTotal));
   }
 
+  function updateBillSummary() {
+    const rate = num("दर");
+    const dailyDays = num("दैनिक भत्‍ता दिन");
+    const outFare = num("जाने भाडा");
+    const retFare = num("फर्कने भाडा");
+    const stayDays = num("स्टे दिन");
+    const hotelRate = num("होटल बास दर");
+    const retDays = num("फर्किने जम्मा दिन");
+
+    const totalFare = outFare + retFare;
+    const totalAllowance = dailyDays * rate + stayDays * hotelRate + retDays * rate;
+
+    const incidentalEls = document.querySelectorAll('.trip-form [name="फुटकर खर्च"]');
+    let totalIncidental = 0;
+    incidentalEls.forEach(el => { totalIncidental += parseFloat(el.value) || 0; });
+
+    const grandTotal = totalFare + totalAllowance + totalIncidental;
+
+    const bs1 = document.getElementById("bs-r1");
+    const bs2 = document.getElementById("bs-r2");
+    const bs4 = document.getElementById("bs-r4");
+    const bs5 = document.getElementById("bs-r5");
+    if (bs1) bs1.textContent = money(totalFare);
+    if (bs2) bs2.textContent = money(totalAllowance);
+    if (bs4) bs4.textContent = money(totalIncidental);
+    if (bs5) bs5.textContent = money(grandTotal);
+  }
+
   function applyRate(force = false) {
     const rank = field("दर्जा");
     if (!rank || !window.RATES) return;
@@ -575,8 +603,17 @@ function inclusiveDays(a, b) {
       if (el) {
         el.addEventListener("input", recomputeBill);
         el.addEventListener("change", recomputeBill);
+        el.addEventListener("input", updateBillSummary);
+        el.addEventListener("change", updateBillSummary);
       }
     });
+
+    // Also wire all फुटकर खर्च fields (outbound + return rows)
+    document.querySelectorAll('.trip-form [name="फुटकर खर्च"]').forEach((el) => {
+      el.addEventListener("input", updateBillSummary);
+      el.addEventListener("change", updateBillSummary);
+    });
+
     [
       "कार्यालय",
       "भ्रमण गर्ने स्थान",
@@ -599,5 +636,6 @@ function inclusiveDays(a, b) {
 
     recomputeBill();
     autoFillPage4();
+    updateBillSummary();
   });
 })();
