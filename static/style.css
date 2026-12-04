@@ -980,8 +980,8 @@ body {
 }
 
 .bill-summary colgroup col:nth-child(1) { width: 34.3%; }
-.bill-summary colgroup col:nth-child(2) { width: 16%; }
-.bill-summary colgroup col:nth-child(3) { width: 49.7%; }
+.bill-summary colgroup col:nth-child(2) { width: 8%; }
+.bill-summary colgroup col:nth-child(3) { width: 57.7%; }
 
 .bill-summary td {
   border: 1px solid #000;

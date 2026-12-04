@@ -255,16 +255,16 @@
     <table class="bill-summary">
       <colgroup>
         <col style="width: 34.3%">
-        <col style="width: 16%">
-        <col style="width: 49.7%">
+        <col style="width: 8%">
+        <col style="width: 57.7%">
       </colgroup>
       <tbody>
-        <tr><td>१. भ्रमण खर्च (महल ६) को जम्मा रु.</td><td class="calc" id="sum-6">0/-</td>
+        <tr><td>१. भ्रमण खर्च (महल ६) को जम्मा रु.</td><td>{{ values.get('जाने भाडा', '') }}</td>
           <td rowspan="4" class="note">पेश भएको व्यहोरा ठीक छ, झुठा ठहरे प्रचलित कानुन बमोजिम सहनेछु, बुझाउनेछु।<br><br>जाँच गर्ने अधिकारीको दस्तखत:</td></tr>
-        <tr><td>२. सात (७) दिनको भ्रमण भत्ता (महल ९) को जम्मा रु.</td><td class="calc" id="sum-9">0/-</td></tr>
+        <tr><td>२. सात (७) दिनको भ्रमण भत्ता (महल ९) को जम्मा रु.</td><td>{{ values.get('दैनिक भत्‍ता दिन', '') }}</td></tr>
         <tr><td>३. होटल बास खर्च (महल १२) को जम्मा रु.</td><td class="calc" id="sum-12">0/-</td></tr>
-        <tr><td>४. फुटकर खर्च (महल १४) को जम्मा रु.</td><td class="calc" id="sum-14">0/-</td></tr>
-        <tr><td>५. कुल जम्मा (महल १५) को जम्मा रु.</td><td class="calc strong" id="sum-15">0/-</td>
+        <tr><td>४. फुटकर खर्च (महल १४) को जम्मा रु.</td><td>{{ values.get('फुटकर खर्च', '') }}</td></tr>
+        <tr><td>५. कुल जम्मा (महल १५) को जम्मा रु.</td><td>{{ values.get('कुल जम्मा', '') }}</td>
           <td>स्वीकृत गर्ने अधिकारीको दस्तखत:</td></tr>
         <tr><td>६. भ्रमण पेश्की रु.</td><td></td><td>भ्रमण गर्ने कर्मचारीको दस्तखत:<br><br>मिति:</td></tr>
         <tr><td>७. खुद भुक्तानी पाउने रकम रु.</td><td class="calc" id="sum-net">0/-</td><td>मिति:</td></tr>

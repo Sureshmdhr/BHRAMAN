@@ -36,8 +36,8 @@
 ### Bill summary table borders and layout
 - Main bill table borders visible on print (`1px solid #000`)
 - bill-summary table borders visible on print and screen (`1px solid #000`) for col 1–2 only; col 3 borders hidden
-- bill-summary first column width = 34.3% (spans main table cols 1-4)
-- bill-summary col2 = 16%, col3 = 49.7%
+- bill-summary col1 width = 34.3%, col2 = 8% (half of previous 16%), col3 = 57.7%
+- bill-summary col2 shows data from bill table columns: R1=col6 (जाने भाडा), R2=col9 (दैनिक भत्ता दिन), R4=col14 (फुटकर खर्च), R5=col15 (कुल जम्मा)
 - Add colgroup to bill-summary in both form.html and print.html
 
 ### Dependencies
