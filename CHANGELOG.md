@@ -45,6 +45,9 @@
 - Added calc-total-incidental cell to main table total-row col 14
 - Added bs_col2_r1/r2/r4/r5 computed values in webapp.py print_records AND edit_record (totals now show on both /edit and /print)
 - Added bs_total_days() module-level helper
+- Live updates: bill-summary col2 values recompute on-the-fly in browser when table 1 fields change (जाने भाडा, फर्कने भाडा, दर, दैनिक भत्ता दिन, स्टे दिन, होटल बास दर, फर्किने जम्मा दिन, फुटकर खर्च)
+- Added id="bs-r1|r2|r4|r5" to bill-summary col2 cells in both templates
+- Added updateBillSummary() JS function wired to input/change events
 
 ### Dependencies
 - `webapp.py`: `add_bs_days`, `stay_merged_text`, `stay_days_count` helpers; `BS_LENGTHS` template context
