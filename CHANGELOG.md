@@ -37,8 +37,12 @@
 - Main bill table borders visible on print (`1px solid #000`)
 - bill-summary table borders visible on print and screen (`1px solid #000`) for col 1–2 only; col 3 borders hidden
 - bill-summary col1 width = 34.3%, col2 = 8% (half of previous 16%), col3 = 57.7%
-- bill-summary col2 shows data from bill table columns: R1=col6 (जाने भाडा), R2=col9 (दैनिक भत्ता दिन), R4=col14 (फुटकर खर्च), R5=col15 (कुल जम्मा)
-- Add colgroup to bill-summary in both form.html and print.html
+- bill-summary col2 shows computed data from bill table columns:
+  - R1 col2 = col 6 (जाने भाडा / outbound fare)
+  - R2 col2 = col 9 (दैनिक भत्ता दिन × दर / daily allowance total)
+  - R4 col2 = col 14 (फुटकर खर्च / incidental total)
+  - R5 col2 = col 15 (कुल जम्मा / grand total)
+- Computed values added in webapp.py print_records: col9_daily_allowance_amount, col15_grand_total
 
 ### Dependencies
 - `webapp.py`: `add_bs_days`, `stay_merged_text`, `stay_days_count` helpers; `BS_LENGTHS` template context

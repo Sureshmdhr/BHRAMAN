@@ -42,6 +42,13 @@ REQUIRED = (
 )
 
 
+def to_float(val):
+    try:
+        return float(val)
+    except (ValueError, TypeError):
+        return 0.0
+
+
 def add_bs_days(y, m, d, n):
     yy, mm, dd = y, m, d + n
     while dd > 0:
@@ -352,6 +359,8 @@ def print_records():
         d["स्टे अवधि देखि"] = ""
         d["स्टे अवधि सम्म"] = ""
         d["स्टे दिन"] = ""
+        d["col9_daily_allowance_amount"] = ""
+        d["col15_grand_total"] = ""
         if deki and samm:
             try:
                 dy, dm, dd = (int(x) for x in deki.split("/"))
@@ -371,6 +380,21 @@ def print_records():
                 d["स्टे दिन"] = str(n if n > 0 else 1)
             except ValueError:
                 pass
+        # Compute col 9 (दैनिक भत्ता जम्मा amount) = दैनिक भत्ता दिन × दर
+        daily_days = to_float(d.get("दैनिक भत्‍ता दिन", ""))
+        rate = to_float(d.get("दर", ""))
+        d["col9_daily_allowance_amount"] = f"{daily_days * rate:g}"
+        # Compute col 15 (कुल जम्मा grand total)
+        outbound_fare = to_float(d.get("जाने भाडा", ""))
+        incidental = to_float(d.get("फुटकर खर्च", ""))
+        stay_days = to_float(d.get("स्टे दिन", ""))
+        hotel_rate = to_float(d.get("होटल बास दर", ""))
+        stay_amount = stay_days * hotel_rate
+        return_fare = to_float(d.get("फर्कने भाडा", ""))
+        return_days = to_float(d.get("फर्किने जम्मा दिन", ""))
+        return_allowance = return_days * rate
+        grand_total = outbound_fare + daily_days * rate + incidental + stay_amount + return_allowance + return_fare
+        d["col15_grand_total"] = f"{grand_total:g}"
         docs.append(d)
     return render_template(
         "print.html",
