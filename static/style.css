@@ -720,6 +720,10 @@ body {
   padding: 4px 6px;
   text-align: center;
   vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+  height: auto;
 }
 
 .bill thead th {
@@ -742,6 +746,7 @@ body {
   font-size: 0.85em;
   margin-left: 2px;
   opacity: 0.7;
+  white-space: nowrap;
 }
 
 .bill td .date-wrap {
@@ -788,8 +793,8 @@ body {
 .bill colgroup col:nth-child(2) { width: 8.52%; }
 .bill colgroup col:nth-child(3) { width: 7.54%; }
 .bill colgroup col:nth-child(4) { width: 8.52%; }
-.bill colgroup col:nth-child(5) { width: 10.89%; }
-.bill colgroup col:nth-child(6) { width: 7.70%; }
+.bill colgroup col:nth-child(5) { width: 7.00%; }
+.bill colgroup col:nth-child(6) { width: 11.59%; }
 .bill colgroup col:nth-child(7) { width: 4.42%; }
 .bill colgroup col:nth-child(8) { width: 6.64%; }
 .bill colgroup col:nth-child(9) { width: 5.98%; }
