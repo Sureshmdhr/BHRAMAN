@@ -265,20 +265,46 @@
         <col style="width: 57.7%">
       </colgroup>
       <tbody>
-        <tr><td>१. भ्रमण खर्च (महल ६) को जम्मा रु.</td><td id="bs-r1">{{ values.get('bs_col2_r1', '') }}</td>
-          <td rowspan="4" class="note">पेश भएको व्यहोरा ठीक छ, झुठा ठहरे प्रचलित कानुन बमोजिम सहनेछु, बुझाउनेछु।<br><br>जाँच गर्ने अधिकारीको दस्तखत:</td></tr>
+        <tr><td>१. भ्रमण खर्च (महल ६) को जम्मा रु.</td><td id="bs-r1">{{ values.get('bs_col2_r1', '') }}</td></tr>
         <tr><td>२. सात (७) दिनको भ्रमण भत्ता (महल ९) को जम्मा रु.</td><td id="bs-r2">{{ values.get('bs_col2_r2', '') }}</td></tr>
         <tr><td>३. होटल बास खर्च (महल १२) को जम्मा रु.</td><td class="calc" id="sum-12">0/-</td></tr>
         <tr><td>४. फुटकर खर्च (महल १४) को जम्मा रु.</td><td id="bs-r4">{{ values.get('bs_col2_r4', '') }}</td></tr>
         <tr><td>५. कुल जम्मा (महल १५) को जम्मा रु.</td><td id="bs-r5">{{ values.get('bs_col2_r5', '') }}</td>
-          <td>स्वीकृत गर्ने अधिकारीको दस्तखत:</td></tr>
-        <tr><td>६. भ्रमण पेश्की रु.</td><td></td><td>भ्रमण गर्ने कर्मचारीको दस्तखत:<br><br>मिति:</td></tr>
-        <tr><td>७. खुद भुक्तानी पाउने रकम रु.</td><td class="calc" id="sum-net">0/-</td><td>मिति:</td></tr>
+          <td rowspan="3">
+            <div class="sig-grid">
+              <div class="sig-col sig-left">
+                <div class="sig-serial"><label>चिठ्ठी चलानी नं:</label> <span class="fill">{{ values.get('चिठ्ठी चलानी नं', '') }}</span> <label>मिति:</label> <span class="fill">{{ values.get('चिठ्ठी चलानी मिति', '') }}</span></div>
+                <div class="sig-declaration">पेश भएको व्यहोरा ठीक छ, झुठा ठहरे प्रचलित<br>कानुन बमोजिम सहनेछु बुझाउनेछु।</div>
+                <div class="sig-employee">
+                  <div class="sig-label">भ्रमण गर्ने कर्मचारीको</div>
+                  <div class="sig-label">दस्तखत:</div>
+                  <div class="sig-label">मिति:</div>
+                </div>
+              </div>
+              <div class="sig-col sig-right">
+                <div class="sig-box-row">
+                  <div class="sig-box-label">
+                    <div class="sig-label">स्वीकृत</div>
+                    <div class="sig-label">रकम</div>
+                  </div>
+                  <div class="sig-box"></div>
+                </div>
+                <div class="sig-checking">
+                  <div class="sig-label">जाँच गर्ने अधिकारीको</div>
+                  <div class="sig-label">दस्तखत:</div>
+                  <div class="sig-label">मिति:</div>
+                </div>
+                <div class="sig-approving">
+                  <div class="sig-label">स्वीकृत गर्ने अधिकारीको दस्तखत:</div>
+                  <div class="sig-label">मिति:</div>
+                </div>
+              </div>
+            </div>
+          </td></tr>
+        <tr><td>६. भ्रमण पेश्की रु.</td><td></td></tr>
+        <tr><td>७. खुद भुक्तानी पाउने रकम रु.</td><td class="calc" id="sum-net">0/-</td></tr>
       </tbody>
     </table>
-
-    <div class="doc-row"><label>चिठ्ठी चलानी नं:</label><span class="fill">{{ values.get('चिठ्ठी चलानी नं', '') }}</span>
-      <label>मिति:</label><span class="fill">{{ values.get('चिठ्ठी चलानी मिति', '') }}</span></div>
   </section>
   </div>
 </section>
