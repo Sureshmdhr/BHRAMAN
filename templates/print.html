@@ -194,15 +194,15 @@
           <td><span class="fill">{{ values.get('पहुँच स्थान', '') }}</span></td>
           <td><span class="fill">{{ values.get('पहुँच मिति') or values.get('भ्रमण गर्ने अवधिः सम्म', '') }}</span></td>
           <td><span class="fill">{{ values.get('भ्रमण साधन', '') }}</span></td>
-          <td><span class="fill">{{ values.get('जाने भाडा', '') }}</span><span class="unit">/-</span></td>
+          <td><span class="amount-inline"><span class="fill">{{ values.get('जाने भाडा', '') }}</span><span class="unit">/-</span></span></td>
           <td><span class="fill">{{ values.get('दैनिक भत्‍ता दिन', '') }}</span></td>
-          <td><span class="fill">{{ values.get('दर', '') }}</span><span class="unit">/-</span></td>
+          <td><span class="amount-inline"><span class="fill">{{ values.get('दर', '') }}</span><span class="unit">/-</span></span></td>
           <td class="calc" id="calc-out-allow">0/-</td>
           <td class="muted-cell">—</td>
           <td class="muted-cell">—</td>
           <td class="muted-cell">—</td>
           <td><span class="fill">{{ values.get('फुटकर विवरण', '') }}</span></td>
-          <td><span class="fill">{{ values.get('फुटकर खर्च', '') }}</span><span class="unit">/-</span></td>
+          <td><span class="amount-inline"><span class="fill">{{ values.get('फुटकर खर्च', '') }}</span><span class="unit">/-</span></span></td>
           <td class="calc" id="calc-out-total">0/-</td>
           <td><span class="fill">{{ values.get('कैफियत', '') }}</span></td>
         </tr>
@@ -211,7 +211,7 @@
           <td class="muted-cell">—</td>
           <td class="muted-cell">—</td>
           <td><span class="fill">{{ values.get('स्टे दिन', '') }}</span></td>
-          <td><span class="fill">{{ values.get('दर', '') }}</span><span class="unit">/-</span></td>
+          <td><span class="amount-inline"><span class="fill">{{ values.get('दर', '') }}</span><span class="unit">/-</span></span></td>
           <td class="calc" id="calc-stay-daily">0/-</td>
           <td class="muted-cell">—</td>
           <td class="muted-cell">—</td>
@@ -227,15 +227,15 @@
           <td><span class="fill">{{ values.get('कार्यालय', '') }}</span></td>
           <td><span class="fill">{{ values.get('भ्रमण गर्ने अवधिः सम्म', '') }}</span></td>
           <td><span class="fill">{{ values.get('फर्कने भ्रमण साधन', '') }}</span></td>
-          <td><span class="fill">{{ values.get('फर्कने भाडा', '') }}</span><span class="unit">/-</span></td>
+          <td><span class="amount-inline"><span class="fill">{{ values.get('फर्कने भाडा', '') }}</span><span class="unit">/-</span></span></td>
           <td><span class="fill">{{ values.get('फर्किने जम्मा दिन', '') }}</span></td>
-          <td><span class="fill">{{ values.get('दर', '') }}</span><span class="unit">/-</span></td>
+          <td><span class="amount-inline"><span class="fill">{{ values.get('दर', '') }}</span><span class="unit">/-</span></span></td>
           <td class="calc" id="calc-ret-allow">0/-</td>
           <td class="muted-cell">—</td>
           <td class="muted-cell">—</td>
           <td class="muted-cell">—</td>
           <td><span class="fill">{{ values.get('फुटकर विवरण', '') }}</span></td>
-          <td><span class="fill">{{ values.get('फुटकर खर्च', '') }}</span><span class="unit">/-</span></td>
+          <td><span class="amount-inline"><span class="fill">{{ values.get('फुटकर खर्च', '') }}</span><span class="unit">/-</span></span></td>
           <td class="calc" id="calc-ret-total">0/-</td>
           <td class="muted-cell">—</td>
         </tr>

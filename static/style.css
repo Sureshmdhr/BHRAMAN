@@ -761,6 +761,11 @@ body {
   white-space: nowrap;
 }
 
+.amount-inline {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .bill td .date-wrap {
   justify-content: center;
 }
