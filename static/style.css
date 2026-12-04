@@ -611,6 +611,10 @@ body {
   justify-content: center;
 }
 
+.doc-row-split {
+  justify-content: space-between;
+}
+
 .doc-row-right .input,
 .doc-row-right input.input,
 .doc-row-right select.input {
